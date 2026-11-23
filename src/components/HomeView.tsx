@@ -119,39 +119,51 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
             </div>
 
-            {/* Right Column: Hero Visual Feature Box with the Official Emblem */}
+            {/* Right Column: Founder & Ministry Hero Showcase */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="bg-[#171247]/90 rounded-2xl p-6 sm:p-8 border border-[#322A84]/60 shadow-2xl w-full max-w-md backdrop-blur-sm text-center relative group">
+              <div className="bg-[#171247]/95 rounded-2xl p-4 sm:p-5 border border-[#322A84]/70 shadow-2xl w-full max-w-md backdrop-blur-sm relative group">
                 
-                {/* Official Logo Display */}
-                <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto relative flex items-center justify-center p-2 rounded-2xl bg-[#231C64]/70 border border-[#E89619]/40 shadow-inner group-hover:scale-105 transition-transform duration-300">
+                {/* Founder Portrait Frame */}
+                <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-xl overflow-hidden border border-[#E89619]/40 bg-[#140F3E] shadow-inner">
                   <img
-                    src="/assets/aistudio/image_67293e06.png"
-                    alt="Majalisar Ruhu Mai Tsarki Emblem"
-                    className="w-full h-full object-contain filter drop-shadow-lg"
+                    src="/assets/aistudio/file_000000001d0c71f4b9ee29c51c9c1f14_60638718.png"
+                    alt="Founder and Apostle of Majalisar Ruhu Mai Tsarki Outreach Ministries"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                </div>
+                  {/* Scrim for legible badge & caption */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#140F3E] via-[#140F3E]/30 to-transparent pointer-events-none" />
 
-                <div className="mt-5 space-y-1.5">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-[#FBBF24] font-semibold block">
-                    The Holy Ghost Parliament Nigeria
-                  </span>
-                  <h3 className="font-serif-title text-xl font-bold text-white">
-                    Majalisar Ruhu Mai Tsarki
-                  </h3>
-                  <p className="text-xs text-stone-300 italic">
-                    "Helping each one, to teach one, to reach one."
-                  </p>
+                  {/* Top-Left Ministry Crest Badge */}
+                  <div className="absolute top-3 left-3 w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1 shadow-lg border border-[#E89619]/50 flex items-center justify-center">
+                    <img
+                      src="/assets/aistudio/logo_02c8cec2.jpeg"
+                      alt="Majalisar Ruhu Mai Tsarki Official Crest"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+
+                  {/* Bottom Portrait Caption */}
+                  <div className="absolute bottom-3 left-3.5 right-3.5">
+                    <span className="text-[10px] uppercase tracking-widest text-[#FBBF24] font-bold block">
+                      Founder & Apostle
+                    </span>
+                    <h3 className="font-serif-title text-lg sm:text-xl font-bold text-white leading-tight mt-0.5">
+                      Majalisar Ruhu Mai Tsarki
+                    </h3>
+                    <p className="text-[11px] text-stone-200 italic mt-0.5">
+                      "Helping each one, to teach one, to reach one."
+                    </p>
+                  </div>
                 </div>
 
                 {/* Sub-strip inside card */}
-                <div className="mt-4 pt-4 border-t border-[#322A84]/70 grid grid-cols-2 gap-2 text-left text-xs">
-                  <div className="p-2 bg-[#231C64]/50 rounded">
-                    <span className="text-[10px] text-stone-400 block">Mission Base</span>
+                <div className="mt-3.5 grid grid-cols-2 gap-2 text-left text-xs">
+                  <div className="p-2.5 bg-[#231C64]/70 rounded-lg border border-[#322A84]/60">
+                    <span className="text-[10px] text-stone-300 block">Mission Base</span>
                     <span className="font-semibold text-white">Bauchi State, NG</span>
                   </div>
-                  <div className="p-2 bg-[#231C64]/50 rounded">
-                    <span className="text-[10px] text-stone-400 block">Civic Chapter</span>
+                  <div className="p-2.5 bg-[#231C64]/70 rounded-lg border border-[#322A84]/60">
+                    <span className="text-[10px] text-stone-300 block">Civic Chapter</span>
                     <span className="font-semibold text-[#FBBF24]">20 LGAs Organized</span>
                   </div>
                 </div>
@@ -299,44 +311,80 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Left Column: 3 Portrait Image Style Containers */}
+          {/* Left Column: Responsive Founder & Ministry Photographic Mosaic */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-4">
-              <div className="min-h-[13.5rem] rounded-2xl bg-[#231C64] p-5 flex flex-col justify-between gap-4 text-white relative overflow-hidden shadow-md">
-                <div className="w-10 h-10 rounded-lg bg-[#E89619] p-1 flex items-center justify-center shrink-0">
-                  <img src="/assets/aistudio/image_67293e06.png" alt="Emblem" className="w-full h-full object-contain" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-mono text-[#FBBF24]">Mandate</span>
-                  <h4 className="font-serif-title font-bold text-base mt-0.5">Family of Love</h4>
-                  <p className="text-[11px] text-stone-300 mt-1">Transforming every youth into the image of Christ.</p>
+              {/* Card 1: Founder Studio Portrait in Traditional Kaftan */}
+              <div className="relative h-64 sm:h-60 rounded-2xl bg-[#231C64] overflow-hidden shadow-md border border-[#E7E3DA] group">
+                <img
+                  src="/assets/aistudio/file_0000000089a072468c2e8ff33bb2fc81_d7483117.png"
+                  alt="Founder and Apostle in traditional Northern Nigerian attire"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171247] via-[#171247]/35 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FBBF24] font-bold block">
+                    Founder & Apostle
+                  </span>
+                  <h4 className="font-serif-title font-bold text-base mt-0.5">
+                    Family of Love
+                  </h4>
+                  <p className="text-[11px] text-stone-200 mt-0.5 leading-snug">
+                    Transforming youth into the image of Christ across Northern Nigeria.
+                  </p>
                 </div>
               </div>
 
-              <div className="min-h-[10.5rem] rounded-2xl bg-white p-5 border border-[#E7E3DA] flex flex-col justify-between gap-3 shadow-2xs">
-                <span className="text-2xl font-serif-title font-bold text-[#E89619] tabular-nums">2107</span>
+              {/* Card 2: Vision 2107 Metric */}
+              <div className="min-h-[10rem] rounded-2xl bg-white p-5 border border-[#E7E3DA] flex flex-col justify-between gap-3 shadow-2xs">
+                <span className="text-3xl font-serif-title font-bold text-[#E89619] tabular-nums">2107</span>
                 <div>
-                  <h5 className="font-bold text-xs text-[#171247]">Trans-Generational</h5>
-                  <p className="text-[11px] text-[#666170]">A generational covenant of revival.</p>
+                  <h5 className="font-bold text-xs text-[#171247]">Trans-Generational Covenant</h5>
+                  <p className="text-[11px] text-[#666170] mt-0.5">
+                    Reaching 100 million young souls from Hausa-Fulani heartlands to Africa.
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="space-y-4 sm:pt-6">
-              <div className="min-h-[10.5rem] rounded-2xl bg-[#FAF9F6] p-5 border border-[#E7E3DA] flex flex-col justify-between gap-3 shadow-2xs">
-                <HeartHandshake className="w-8 h-8 text-[#EA580C]" />
-                <div>
-                  <h5 className="font-bold text-xs text-[#171247]">Rural Missions</h5>
-                  <p className="text-[11px] text-[#666170]">Hausa-Fulani villages reached with love.</p>
+              {/* Card 3: Live Altar Intercession & Revival Photo */}
+              <div className="relative h-56 rounded-2xl bg-[#171247] overflow-hidden shadow-md border border-[#E7E3DA] group">
+                <img
+                  src="/assets/aistudio/file_0000000063c4720a97ca4e9255246b99.jpg_65b57e50.jpeg"
+                  alt="Founder leading fervent prayer and revival worship"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#140F3E] via-[#140F3E]/30 to-transparent" />
+                <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FBBF24] font-bold block">
+                    Altar Intercession
+                  </span>
+                  <h5 className="font-serif-title font-bold text-sm">
+                    Unbroken Fire & Missions
+                  </h5>
                 </div>
               </div>
 
-              <div className="min-h-[13.5rem] rounded-2xl bg-[#171247] p-5 flex flex-col justify-between gap-4 text-white shadow-md">
-                <ShieldCheck className="w-8 h-8 text-[#FBBF24]" />
-                <div>
-                  <span className="text-[10px] uppercase font-mono text-[#FBBF24]">Jeremiah 29:7</span>
-                  <h4 className="font-serif-title font-bold text-base mt-0.5">Seek The City's Peace</h4>
-                  <p className="text-[11px] text-stone-300 mt-1">Righteousness exalts Bauchi State and Nigeria.</p>
+              {/* Card 4: Founder at the Pulpit Teaching the Word */}
+              <div className="rounded-2xl bg-[#171247] overflow-hidden shadow-md border border-[#322A84] flex flex-col">
+                <div className="h-44 bg-gradient-to-b from-[#FAF9F6] to-[#EEECF8] pt-3 px-3 flex items-end justify-center overflow-hidden">
+                  <img
+                    src="/assets/aistudio/file_0000000061847246beed7ebaab91b3ab_bb624133.png"
+                    alt="Founder teaching the Scriptures from the pulpit"
+                    className="w-full h-full object-contain object-bottom"
+                  />
+                </div>
+                <div className="p-4 text-white">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FBBF24] font-bold block">
+                    Apostolic Teaching
+                  </span>
+                  <h4 className="font-serif-title font-bold text-sm mt-0.5">
+                    Rooted in Scripture & Peace
+                  </h4>
+                  <p className="text-[11px] text-stone-300 mt-0.5">
+                    Jeremiah 29:7 · Building Bauchi State & Nigeria.
+                  </p>
                 </div>
               </div>
             </div>
@@ -573,28 +621,44 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
 
-            {/* Event Media Image Card */}
-            <div className="lg:col-span-7 bg-[#171247] rounded-xl p-6 sm:p-8 text-white flex flex-col justify-between min-h-[280px] sm:min-h-[300px] relative overflow-hidden">
-              <div className="space-y-2 relative z-10">
-                <div className="inline-block px-3 py-1 bg-[#E89619] text-white font-bold text-[11px] rounded uppercase tracking-wider">
-                  Vision 20/2107 in Action
+            {/* Event Media Image Card with Founder Teaching */}
+            <div className="lg:col-span-7 bg-[#171247] rounded-xl text-white grid grid-cols-1 sm:grid-cols-12 overflow-hidden border border-[#322A84] shadow-md">
+              <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="space-y-2.5">
+                  <div className="inline-block px-3 py-1 bg-[#E89619] text-white font-bold text-[11px] rounded uppercase tracking-wider">
+                    Vision 20/2107 in Action
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-serif-title font-bold text-white leading-tight">
+                    Youth Discipleship & Skill Academy
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-200 leading-relaxed">
+                    Under the apostolic leadership of our Founder, we equip young people across Northern Nigeria with practical trades, computer literacy, and sound theology to transform families and cities.
+                  </p>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-serif-title font-bold text-white">
-                  Youth Discipleship & Skill Academy
-                </h3>
-                <p className="text-xs sm:text-sm text-stone-300 max-w-lg leading-relaxed">
-                  Equipping young people across Northern Nigeria with practical trades, computer literacy, and apostolic theology to transform families and cities.
-                </p>
+
+                <div className="pt-2 flex flex-col gap-3 text-xs">
+                  <span className="text-[#FBBF24] font-medium">Free Admission · Open to all Christian Youth</span>
+                  <button
+                    onClick={() => onNavigate('hbi')}
+                    className="px-4 py-2.5 bg-white text-[#171247] hover:bg-stone-100 font-bold rounded text-xs transition-colors self-start"
+                  >
+                    Enroll in Academy →
+                  </button>
+                </div>
               </div>
 
-              <div className="pt-6 relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-                <span className="text-[#FBBF24] font-medium">Free Admission · Open to all Christian Youth</span>
-                <button
-                  onClick={() => onNavigate('hbi')}
-                  className="px-4 py-2 bg-white text-[#171247] hover:bg-stone-100 font-bold rounded text-xs transition-colors self-start sm:self-auto"
-                >
-                  Enroll in Academy →
-                </button>
+              {/* Responsive Founder Preaching Spotlight Frame */}
+              <div className="sm:col-span-5 bg-gradient-to-b from-[#FAF9F6] via-[#F4F1EA] to-[#EEECF8] flex flex-col justify-end items-center pt-5 px-3 relative min-h-[240px] sm:min-h-full">
+                <img
+                  src="/assets/aistudio/file_00000000a6d071f4ab7735d097d911d3_4954ef7d.png"
+                  alt="Founder preaching and imparting youth at Majalisar Ruhu Mai Tsarki"
+                  className="w-full max-w-[230px] h-56 sm:h-64 object-contain object-bottom"
+                />
+                <div className="w-full bg-[#140F3E]/95 text-center py-2 px-3 -mx-3 border-t border-[#E89619]/40">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FBBF24] font-bold block">
+                    Founder's Charge · MRM Nigeria
+                  </span>
+                </div>
               </div>
             </div>
 

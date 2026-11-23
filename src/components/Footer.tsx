@@ -77,10 +77,10 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Col 1: Ministry Identity with Official Emblem */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#231C64] p-1 flex items-center justify-center shrink-0 border border-[#E89619]/40 shadow-sm overflow-hidden">
+              <div className="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 border border-[#E89619]/50 shadow-sm overflow-hidden">
                 <img
-                  src="/assets/aistudio/image_67293e06.png"
-                  alt="MRM Emblem"
+                  src="/assets/aistudio/logo_02c8cec2.jpeg"
+                  alt="Majalisar Ruhu Mai Tsarki Official Logo"
                   className="w-full h-full object-contain"
                 />
               </div>

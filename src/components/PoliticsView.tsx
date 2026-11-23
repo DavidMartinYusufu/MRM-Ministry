@@ -46,30 +46,67 @@ export const PoliticsView: React.FC<PoliticsViewProps> = ({
     <div className="bg-[#FAF9F6] min-h-screen text-[#18161B] pb-24">
       
       {/* 1. Header Banner & Civic Orientation (30% Structural Secondary: Deep Indigo) */}
-      <section className="bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#322A84] relative overflow-hidden">
-        <div className="max-w-5xl mx-auto">
-          
-          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold mb-3">
-            <Vote className="w-4 h-4 text-[#E89619]" />
-            <span>The National APC Christian Leaders Forum of Nigeria</span>
-            <span className="text-[#322A84]">·</span>
-            <span>Bauchi State Chapter</span>
-          </div>
+      <section className="bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#322A84] relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <div className="lg:col-span-8">
+              <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold mb-3">
+                <Vote className="w-4 h-4 text-[#E89619]" />
+                <span>The National APC Christian Leaders Forum of Nigeria</span>
+                <span className="text-[#322A84]">·</span>
+                <span>Bauchi State Chapter</span>
+              </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif-title font-bold tracking-tight text-white mb-6 leading-tight">
-            Welcome to the Christian Family of Bauchi State
-          </h1>
+              <h1 className="text-3xl sm:text-5xl font-serif-title font-bold tracking-tight text-white mb-6 leading-tight">
+                Welcome to the Christian Family of Bauchi State
+              </h1>
 
-          <div className="text-base sm:text-lg text-stone-200 leading-relaxed space-y-4 max-w-3xl">
-            <p>
-              Bauchi State is called the <strong className="text-[#FBBF24] font-semibold">Pearl of Tourism</strong>, and it is also a pearl of promise for the Church. It is a land of about 49,000 square kilometres, with rolling savannah, the green hills of the Jos Plateau edge, warm springs, rivers and the famous Yankari Game Reserve. More than 50 ethnic groups live here, speaking many languages and keeping many traditions.
-            </p>
-            <p className="text-sm sm:text-base text-stone-300">
-              This is the home state of Sir Abubakar Tafawa Balewa, the first and only Prime Minister of Nigeria. It is a land where believers have prayed, taught, built schools and churches, and served their neighbours across generations.
-            </p>
-            <p className="text-sm sm:text-base text-stone-200">
-              The National APC Christian Leaders Forum of Nigeria, Bauchi State Chapter, exists so that the Christian voice in Bauchi is <strong className="text-white font-medium">organised, informed, respected and counted</strong>. We are present in all 20 Local Government Areas, across three senatorial districts: Bauchi South, Bauchi Central and Bauchi North.
-            </p>
+              <div className="text-base sm:text-lg text-stone-200 leading-relaxed space-y-4 max-w-3xl">
+                <p>
+                  Bauchi State is called the <strong className="text-[#FBBF24] font-semibold">Pearl of Tourism</strong>, and it is also a pearl of promise for the Church. It is a land of about 49,000 square kilometres, with rolling savannah, the green hills of the Jos Plateau edge, warm springs, rivers and the famous Yankari Game Reserve. More than 50 ethnic groups live here, speaking many languages and keeping many traditions.
+                </p>
+                <p className="text-sm sm:text-base text-stone-300">
+                  This is the home state of Sir Abubakar Tafawa Balewa, the first and only Prime Minister of Nigeria. It is a land where believers have prayed, taught, built schools and churches, and served their neighbours across generations.
+                </p>
+                <p className="text-sm sm:text-base text-stone-200">
+                  The National APC Christian Leaders Forum of Nigeria, Bauchi State Chapter, exists so that the Christian voice in Bauchi is <strong className="text-white font-medium">organised, informed, respected and counted</strong>. We are present in all 20 Local Government Areas, across three senatorial districts: Bauchi South, Bauchi Central and Bauchi North.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Column: Founder & Civic Mandate Card */}
+            <div className="lg:col-span-4 flex justify-center">
+              <div className="w-full max-w-sm rounded-2xl overflow-hidden border border-[#E89619]/40 bg-[#140F3E] shadow-2xl">
+                <div className="relative bg-gradient-to-b from-[#FAF9F6] via-[#F4F1EA] to-[#EEECF8] pt-5 px-4 flex items-end justify-center h-64 sm:h-72 overflow-hidden">
+                  <img
+                    src="/assets/aistudio/file_00000000a6d071f4ab7735d097d911d3_4954ef7d.png"
+                    alt="Founder addressing believers on civic responsibility in Bauchi State"
+                    className="w-full max-w-[250px] h-full object-contain object-bottom"
+                  />
+                  {/* Floating Official Crest */}
+                  <div className="absolute top-3 left-3 w-10 h-10 rounded-lg bg-white p-1 shadow border border-[#E7E3DA] flex items-center justify-center">
+                    <img
+                      src="/assets/aistudio/logo_02c8cec2.jpeg"
+                      alt="Majalisar Ruhu Mai Tsarki Crest"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+                <div className="p-4 bg-[#171247] border-t border-[#322A84]">
+                  <span className="text-[10px] uppercase tracking-widest text-[#FBBF24] font-bold block">
+                    Founder & Convener · Kingdom Politics
+                  </span>
+                  <h3 className="font-serif-title text-sm sm:text-base font-bold text-white mt-0.5">
+                    "Organised, Informed, Respected & Counted"
+                  </h3>
+                  <p className="text-[11px] text-stone-300 mt-1">
+                    Mobilizing righteous citizenship across all 20 Bauchi LGAs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
           </div>
 
           {/* Scripture Foundations */}

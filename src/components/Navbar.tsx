@@ -83,16 +83,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => handleNavClick('home')} 
             className="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group shrink-0 min-w-0 cursor-pointer"
           >
-            <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-[#231C64] p-1 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform overflow-hidden border border-[#E89619]/40 shrink-0">
+            <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden border border-[#E89619]/50 shrink-0">
               <img 
-                src="/assets/aistudio/image_67293e06.png" 
+                src="/assets/aistudio/logo_02c8cec2.jpeg" 
                 alt="Majalisar Ruhu Mai Tsarki Official Logo" 
                 className="w-full h-full object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
                   target.style.display = 'none';
                   if (target.parentElement) {
-                    target.parentElement.innerHTML = '<span class="text-[#E89619] font-bold text-xs">MRM</span>';
+                    target.parentElement.innerHTML = '<span class="text-[#231C64] font-bold text-xs">MRM</span>';
                   }
                 }}
               />

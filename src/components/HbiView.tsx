@@ -53,39 +53,67 @@ export const HbiView: React.FC<HbiViewProps> = ({
     <div className="bg-[#FAF9F6] min-h-screen text-[#18161B] pb-24">
       
       {/* 30% Structural Secondary: Deep Indigo Header */}
-      <section className="bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#322A84]">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold mb-3">
-            <GraduationCap className="w-4 h-4 text-[#E89619]" />
-            <span>Holy Ghost Bible Institute (HBI) · hbi.mrm.com.ng</span>
+      <section className="bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#322A84]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold mb-3">
+              <GraduationCap className="w-4 h-4 text-[#E89619]" />
+              <span>Holy Ghost Bible Institute (HBI) · hbi.mrm.com.ng</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-serif-title font-bold tracking-tight text-white mb-4">
+              The 13 Specialized Schools of HBI
+            </h1>
+
+            <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-3xl">
+              Founded by the Apostle to turn raw youth passion into mature spiritual character, ministerial capability, practical enterprise, and righteous governance across Northern Nigeria.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => {
+                  setTargetSchool(HBI_SCHOOLS[0].name);
+                  setEnrollModalOpen(true);
+                }}
+                className="px-6 py-2.5 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded transition-colors shadow-sm"
+              >
+                Apply for Enrollment
+              </button>
+              <button
+                onClick={() => onNavigate('politics')}
+                className="px-6 py-2.5 text-xs font-semibold text-stone-200 bg-[#231C64] hover:bg-[#171247] border border-[#322A84] rounded transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>Explore School of Kingdom Politics</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#FBBF24]" />
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif-title font-bold tracking-tight text-white mb-4">
-            The 13 Specialized Schools of HBI
-          </h1>
-
-          <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-3xl">
-            A comprehensive apostolic curriculum structured to transform raw youth passion into mature spiritual character, ministerial capability, practical enterprise, and righteous governance.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => {
-                setTargetSchool(HBI_SCHOOLS[0].name);
-                setEnrollModalOpen(true);
-              }}
-              className="px-6 py-2.5 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded transition-colors shadow-sm"
-            >
-              Apply for Enrollment
-            </button>
-            <button
-              onClick={() => onNavigate('politics')}
-              className="px-6 py-2.5 text-xs font-semibold text-stone-200 bg-[#231C64] hover:bg-[#171247] border border-[#322A84] rounded transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>Explore School of Kingdom Politics</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#FBBF24]" />
-            </button>
+          {/* Right Column: Founder & Apostolic Dean at the Pulpit */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="w-full max-w-md rounded-2xl overflow-hidden border border-[#E89619]/40 bg-[#140F3E] shadow-2xl">
+              <div className="bg-gradient-to-b from-[#FAF9F6] via-[#F4F1EA] to-[#EEECF8] pt-4 px-4 flex items-end justify-center h-56 sm:h-64 overflow-hidden">
+                <img
+                  src="/assets/aistudio/file_0000000061847246beed7ebaab91b3ab_bb624133.png"
+                  alt="Founder and Apostolic Dean reading Scripture at the HBI pulpit"
+                  className="w-full h-full object-contain object-bottom"
+                />
+              </div>
+              <div className="p-4 bg-[#171247] border-t border-[#322A84] flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] uppercase tracking-widest text-[#FBBF24] font-bold block">
+                    Founder & Apostolic Dean
+                  </span>
+                  <span className="text-xs sm:text-sm font-serif-title font-bold text-white">
+                    Equipping Champions in the Word
+                  </span>
+                </div>
+                <BookOpen className="w-5 h-5 text-[#E89619] shrink-0" />
+              </div>
+            </div>
           </div>
+
         </div>
       </section>
 

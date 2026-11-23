@@ -83,8 +83,8 @@ export const JuyaNiAlbumView: React.FC<JuyaNiAlbumViewProps> = ({
                 </div>
 
                 <div className="text-center my-auto z-10 space-y-2">
-                  <div className="w-16 h-16 mx-auto rounded-full bg-[#231C64] p-1 border border-[#E89619]/30 shadow-md">
-                    <img src="/assets/aistudio/image_67293e06.png" alt="Emblem" className="w-full h-full object-contain" />
+                  <div className="w-16 h-16 mx-auto rounded-full bg-white p-1.5 border border-[#E89619]/50 shadow-md overflow-hidden">
+                    <img src="/assets/aistudio/logo_02c8cec2.jpeg" alt="Majalisar Ruhu Mai Tsarki Logo" className="w-full h-full object-contain" />
                   </div>
                   <h1 className="font-serif-title text-3xl sm:text-4xl font-extrabold text-white tracking-wider">
                     JUYA NI

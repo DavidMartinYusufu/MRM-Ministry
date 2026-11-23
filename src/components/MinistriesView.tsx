@@ -28,73 +28,97 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
     <div className="bg-[#FAF9F6] min-h-screen text-[#18161B] pb-24">
       
       {/* 30% Structural Secondary: Deep Indigo Header */}
-      <section className="bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#322A84]">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold mb-3">
-            <Flame className="w-4 h-4 text-[#E89619]" />
-            <span>Specialized Ministry Wings & Outreaches · mrm.com.ng</span>
+      <section className="bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#322A84]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold mb-3">
+              <Flame className="w-4 h-4 text-[#E89619]" />
+              <span>Specialized Ministry Wings & Outreaches · mrm.com.ng</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-serif-title font-bold tracking-tight text-white mb-4">
+              Arms of Transformation & Labor
+            </h1>
+
+            <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-3xl">
+              Reaching young men, young women, rural ethnic villages, and urban student campuses through targeted discipleship, intense intercessory altars led by our Founder, and practical skill development.
+            </p>
+
+            <div className="flex flex-wrap gap-2 mt-8">
+              <button
+                onClick={() => setActiveTab('all')}
+                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
+                  activeTab === 'all'
+                    ? 'bg-[#E89619] text-white'
+                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
+                }`}
+              >
+                All Ministry Arms
+              </button>
+              <button
+                onClick={() => setActiveTab('maidens')}
+                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
+                  activeTab === 'maidens'
+                    ? 'bg-[#E89619] text-white'
+                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
+                }`}
+              >
+                The Maidens (maidens.mrm)
+              </button>
+              <button
+                onClick={() => setActiveTab('priests')}
+                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
+                  activeTab === 'priests'
+                    ? 'bg-[#E89619] text-white'
+                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
+                }`}
+              >
+                The Priests (priests.mrm)
+              </button>
+              <button
+                onClick={() => setActiveTab('outreaches')}
+                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
+                  activeTab === 'outreaches'
+                    ? 'bg-[#E89619] text-white'
+                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
+                }`}
+              >
+                Field Outreaches (outreach.mrm)
+              </button>
+              <button
+                onClick={() => setActiveTab('programs')}
+                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
+                  activeTab === 'programs'
+                    ? 'bg-[#E89619] text-white'
+                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
+                }`}
+              >
+                Calendar & Programs (program.mrm)
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif-title font-bold tracking-tight text-white mb-4">
-            Arms of Transformation & Labor
-          </h1>
-
-          <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-3xl">
-            Reaching young men, young women, rural ethnic villages, and urban student campuses through targeted discipleship, intense intercessory altars, and practical skill development.
-          </p>
-
-          <div className="flex flex-wrap gap-2 mt-8">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                activeTab === 'all'
-                  ? 'bg-[#E89619] text-white'
-                  : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-              }`}
-            >
-              All Ministry Arms
-            </button>
-            <button
-              onClick={() => setActiveTab('maidens')}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                activeTab === 'maidens'
-                  ? 'bg-[#E89619] text-white'
-                  : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-              }`}
-            >
-              The Maidens (maidens.mrm)
-            </button>
-            <button
-              onClick={() => setActiveTab('priests')}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                activeTab === 'priests'
-                  ? 'bg-[#E89619] text-white'
-                  : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-              }`}
-            >
-              The Priests (priests.mrm)
-            </button>
-            <button
-              onClick={() => setActiveTab('outreaches')}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                activeTab === 'outreaches'
-                  ? 'bg-[#E89619] text-white'
-                  : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-              }`}
-            >
-              Field Outreaches (outreach.mrm)
-            </button>
-            <button
-              onClick={() => setActiveTab('programs')}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                activeTab === 'programs'
-                  ? 'bg-[#E89619] text-white'
-                  : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-              }`}
-            >
-              Calendar & Programs (program.mrm)
-            </button>
+          {/* Right Column: Live Intercessory Fire Photo */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="w-full max-w-md relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E89619]/40 shadow-2xl bg-[#140F3E]">
+              <img
+                src="/assets/aistudio/file_0000000063c4720a97ca4e9255246b99.jpg_65b57e50.jpeg"
+                alt="Founder leading fervent intercession and revival worship"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#140F3E] via-[#140F3E]/30 to-transparent pointer-events-none" />
+              <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                <span className="text-[10px] uppercase tracking-widest text-[#FBBF24] font-bold block">
+                  Founder & Altar Intercessor
+                </span>
+                <p className="text-xs sm:text-sm font-serif-title font-bold mt-0.5">
+                  "Keep the fire burning upon the altar across every village and campus."
+                </p>
+              </div>
+            </div>
           </div>
+
         </div>
       </section>
 
