@@ -68,7 +68,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900 font-sans selection:bg-amber-100 selection:text-amber-900">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#18161B] font-sans antialiased overflow-x-clip selection:bg-amber-100 selection:text-amber-900">
       
       {/* Top Navigation Bar */}
       <Navbar

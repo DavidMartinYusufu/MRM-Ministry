@@ -233,25 +233,25 @@ export const JuyaNiAlbumView: React.FC<JuyaNiAlbumViewProps> = ({
                     isSelected ? 'bg-[#EEECF8] text-[#231C64] font-bold' : 'hover:bg-stone-50 text-[#18161B]'
                   }`}
                 >
-                  <div className="flex items-center gap-4 truncate">
-                    <span className="w-6 text-center text-stone-400 font-mono text-xs">
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                    <span className="w-6 text-center text-stone-400 font-mono text-xs shrink-0">
                       {isSelected && isPlaying ? (
                         <Disc className="w-4 h-4 text-[#E89619] animate-spin mx-auto" />
                       ) : (
                         track.trackNumber
                       )}
                     </span>
-                    <div>
-                      <div className="font-serif-title text-sm font-semibold text-[#171247]">
+                    <div className="min-w-0 flex-1">
+                      <div className="font-serif-title text-sm font-semibold text-[#171247] truncate">
                         {track.title}
                       </div>
-                      <div className="text-[11px] text-[#666170] sm:hidden mt-0.5">
+                      <div className="text-[11px] text-[#666170] sm:hidden mt-0.5 truncate">
                         {track.language} · {track.theme}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-8 shrink-0">
+                  <div className="flex items-center gap-4 sm:gap-8 shrink-0">
                     <div className="hidden sm:block text-right max-w-xs truncate text-[11px] text-[#666170]">
                       <span className="font-semibold text-[#18161B]">{track.language}</span> — {track.theme}
                     </div>

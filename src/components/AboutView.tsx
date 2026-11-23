@@ -182,7 +182,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         </div>
 
         {/* CTA Banner */}
-        <div className="p-8 bg-[#F4F1EA] rounded-2xl border border-[#E7E3DA] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 sm:p-8 bg-[#F4F1EA] rounded-2xl border border-[#E7E3DA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="font-serif-title text-base font-bold text-[#171247]">
               Want to Host or Partner with MRM?
@@ -191,7 +191,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               Invite the Apostle for conferences, join the intercessory prayer network, or partner in missions.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={onOpenInvite}
               className="px-5 py-2.5 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-sm"

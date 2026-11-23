@@ -121,7 +121,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-[#18161B] mb-1">
                     Pledge Amount / Currency

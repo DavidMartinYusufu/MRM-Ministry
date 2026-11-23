@@ -55,26 +55,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <div className="bg-[#FAF9F6] min-h-screen text-[#18161B] pb-24">
       
       {/* 1. Hero Section (Styled after KindFlow & Finsweet in video) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-xl border border-[#322A84]/40">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8">
+        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white p-6 sm:p-10 lg:p-14 xl:p-16 relative overflow-hidden shadow-xl border border-[#322A84]/40">
           
           {/* Subtle warm glow background accent matching globe colors */}
           <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#E89619]/10 blur-3xl pointer-events-none" />
           <div className="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-[#EA580C]/10 blur-3xl pointer-events-none" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
             
             {/* Left Column: Headlines & Call to Actions */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
               
               {/* Kicker Tag */}
               <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold">
-                <Flame className="w-4 h-4 text-[#EA580C] fill-current" />
+                <Flame className="w-4 h-4 text-[#EA580C] fill-current shrink-0" />
                 <span>HELP MAKE A DIFFERENCE · VISION 20/2107</span>
               </div>
 
               {/* Main Headline with 10% Gold/Flame Accent (KindFlow layout style) */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif-title font-bold tracking-tight text-white leading-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif-title font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
                 Lend Your <span className="text-[#E89619]">Heart & Voice</span> To Transform A <span className="text-[#F97316]">Generation</span>
               </h1>
 
@@ -84,9 +84,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </p>
 
               {/* Scripture Citation */}
-              <div className="flex items-center gap-2 text-xs text-[#FBBF24] font-mono">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#FBBF24] font-mono">
                 <span>Reconciliation & Transformation</span>
-                <span>·</span>
+                <span aria-hidden="true">·</span>
                 <span>2 Corinthians 5:18-19 · Romans 12:1-2</span>
               </div>
 
@@ -94,10 +94,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => onNavigate('politics')}
-                  className="px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-md inline-flex items-center gap-2"
+                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-md inline-flex items-center gap-2"
                 >
                   <span>Register in Bauchi Forum (20 LGAs)</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
@@ -300,10 +300,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: 3 Portrait Image Style Containers */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-4">
-              <div className="h-56 rounded-2xl bg-[#231C64] p-5 flex flex-col justify-between text-white relative overflow-hidden shadow-md">
-                <div className="w-10 h-10 rounded-lg bg-[#E89619] p-1 flex items-center justify-center">
+              <div className="min-h-[13.5rem] rounded-2xl bg-[#231C64] p-5 flex flex-col justify-between gap-4 text-white relative overflow-hidden shadow-md">
+                <div className="w-10 h-10 rounded-lg bg-[#E89619] p-1 flex items-center justify-center shrink-0">
                   <img src="/assets/aistudio/image_67293e06.png" alt="Emblem" className="w-full h-full object-contain" />
                 </div>
                 <div>
@@ -313,7 +313,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
               </div>
 
-              <div className="h-44 rounded-2xl bg-white p-5 border border-[#E7E3DA] flex flex-col justify-between shadow-2xs">
+              <div className="min-h-[10.5rem] rounded-2xl bg-white p-5 border border-[#E7E3DA] flex flex-col justify-between gap-3 shadow-2xs">
                 <span className="text-2xl font-serif-title font-bold text-[#E89619] tabular-nums">2107</span>
                 <div>
                   <h5 className="font-bold text-xs text-[#171247]">Trans-Generational</h5>
@@ -322,8 +322,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
 
-            <div className="space-y-4 pt-6">
-              <div className="h-44 rounded-2xl bg-[#FAF9F6] p-5 border border-[#E7E3DA] flex flex-col justify-between shadow-2xs">
+            <div className="space-y-4 sm:pt-6">
+              <div className="min-h-[10.5rem] rounded-2xl bg-[#FAF9F6] p-5 border border-[#E7E3DA] flex flex-col justify-between gap-3 shadow-2xs">
                 <HeartHandshake className="w-8 h-8 text-[#EA580C]" />
                 <div>
                   <h5 className="font-bold text-xs text-[#171247]">Rural Missions</h5>
@@ -331,7 +331,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
               </div>
 
-              <div className="h-56 rounded-2xl bg-[#171247] p-5 flex flex-col justify-between text-white shadow-md">
+              <div className="min-h-[13.5rem] rounded-2xl bg-[#171247] p-5 flex flex-col justify-between gap-4 text-white shadow-md">
                 <ShieldCheck className="w-8 h-8 text-[#FBBF24]" />
                 <div>
                   <span className="text-[10px] uppercase font-mono text-[#FBBF24]">Jeremiah 29:7</span>
@@ -368,7 +368,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               ))}
             </div>
 
-            <div className="pt-4 flex items-center gap-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <button
                 onClick={() => onNavigate('about')}
                 className="px-6 py-2.5 text-xs font-semibold text-white bg-[#231C64] hover:bg-[#171247] rounded transition-colors"
@@ -574,7 +574,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             {/* Event Media Image Card */}
-            <div className="lg:col-span-7 bg-[#171247] rounded-xl p-8 text-white flex flex-col justify-between min-h-[300px] relative overflow-hidden">
+            <div className="lg:col-span-7 bg-[#171247] rounded-xl p-6 sm:p-8 text-white flex flex-col justify-between min-h-[280px] sm:min-h-[300px] relative overflow-hidden">
               <div className="space-y-2 relative z-10">
                 <div className="inline-block px-3 py-1 bg-[#E89619] text-white font-bold text-[11px] rounded uppercase tracking-wider">
                   Vision 20/2107 in Action
@@ -587,11 +587,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </p>
               </div>
 
-              <div className="pt-6 relative z-10 flex items-center justify-between text-xs">
+              <div className="pt-6 relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <span className="text-[#FBBF24] font-medium">Free Admission · Open to all Christian Youth</span>
                 <button
                   onClick={() => onNavigate('hbi')}
-                  className="px-4 py-2 bg-white text-[#171247] hover:bg-stone-100 font-bold rounded text-xs transition-colors"
+                  className="px-4 py-2 bg-white text-[#171247] hover:bg-stone-100 font-bold rounded text-xs transition-colors self-start sm:self-auto"
                 >
                   Enroll in Academy →
                 </button>
@@ -605,18 +605,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 7. "We Want To Serve The World Around Us" Quote / Mission Banner (from video) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="relative rounded-2xl bg-[#231C64] text-white p-8 sm:p-14 overflow-hidden border border-[#322A84] shadow-lg">
+        <div className="relative rounded-2xl bg-[#231C64] text-white p-6 sm:p-12 lg:p-14 overflow-hidden border border-[#322A84] shadow-lg">
           <div className="max-w-3xl mx-auto text-center space-y-4 relative z-10">
             <span className="text-xs uppercase tracking-widest text-[#FBBF24] font-bold">
               THE VISION & PROMISE
             </span>
-            <h2 className="text-2xl sm:text-4xl font-serif-title font-bold tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-serif-title font-bold tracking-tight [text-wrap:balance]">
               "We Want To Serve The World Around Us"
             </h2>
             <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-serif-title italic">
               "Through our lifestyle and Gospel missions’ outreaches, we desire to see the Holy Spirit transforming the lives of 100 million young people into the image of Jesus Christ, beginning from the Hausa-Fulani speaking communities of Northern Nigeria to the entire Continent of Africa at large."
             </p>
-            <div className="pt-4 flex justify-center gap-3">
+            <div className="pt-4 flex flex-wrap justify-center gap-3">
               <button
                 onClick={() => onNavigate('politics')}
                 className="px-6 py-2.5 bg-[#E89619] hover:bg-[#D1830E] text-white font-semibold text-xs rounded transition-colors shadow-sm"

@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
           </div>
 
-          <form onSubmit={handleSubscribe} className="flex items-center gap-2 w-full md:w-auto">
+          <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
             {subscribed ? (
               <div className="px-4 py-2 bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 text-xs rounded-md flex items-center gap-1.5 font-medium">
                 <Check className="w-4 h-4 text-emerald-400" />
@@ -237,15 +237,15 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-[#231C64] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
+        <div className="mt-12 pt-8 border-t border-[#231C64] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} Majalisar Ruhu Mai Tsarki Outreach Ministries Inc. All rights reserved.
           </div>
-          <div className="flex items-center gap-4 text-stone-300">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 text-stone-300">
             <span>Reconciliation & Transformation</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>Bauchi State, Nigeria</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span className="text-[#FBBF24]">mrm.com.ng</span>
           </div>
         </div>

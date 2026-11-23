@@ -238,13 +238,13 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 flex items-center justify-between border-t border-[#E7E3DA]">
+            <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E7E3DA]">
               <span className="text-xs text-[#666170]">
                 Want to sponsor a rural village outreach or donate relief supplies?
               </span>
               <button
                 onClick={onOpenSupport}
-                className="px-5 py-2.5 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md shadow-sm"
+                className="px-5 py-2.5 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md shadow-sm self-start sm:self-auto shrink-0"
               >
                 Sponsor Mission Outreach
               </button>
