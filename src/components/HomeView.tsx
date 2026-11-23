@@ -27,6 +27,10 @@ import {
   JUYA_NI_ALBUM 
 } from '../data/ministryData';
 import { BAUCHI_LGAS } from '../data/politicsData';
+import revivalWorshipBg from '../assets/images/revival_worship_cry_1795433784896.jpg';
+import bauchiSunriseBg from '../assets/images/bauchi_sunrise_land_1795433785032.jpg';
+import apostolicFireBg from '../assets/images/apostolic_fire_altar_1795433784714.jpg';
+import kingdomPoliticsBg from '../assets/images/kingdom_politics_study_1795433785499.jpg';
 
 interface HomeViewProps {
   onNavigate: (tab: string) => void;
@@ -455,24 +459,32 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </button>
         </div>
 
-        {/* 4 Cards Grid (matching the video layout) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4 Cards Grid (Preserved prior solid-indigo + gradient design for easy revert if needed) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           
           {/* Card 1: Juya Ni */}
           <div 
             onClick={() => onNavigate('juya-ni')}
-            className="group rounded-xl overflow-hidden bg-[#171247] text-white p-6 flex flex-col justify-between h-80 relative cursor-pointer shadow-md hover:scale-[1.02] transition-transform"
+            className="group rounded-xl overflow-hidden bg-[#171247] text-white p-6 flex flex-col justify-between min-h-[19rem] sm:min-h-[20.5rem] lg:h-80 relative cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 border border-[#322A84]/50"
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
-            <div className="relative z-20 flex justify-between items-start">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24]">Track 01 · 6:42</span>
-              <Music className="w-5 h-5 text-[#E89619]" />
+            <img
+              src={revivalWorshipBg}
+              alt="Worshippers lifting hands in consecration and prayer"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A28]/95 via-[#171247]/65 to-[#140F3E]/55 z-10" />
+            <div className="relative z-20 flex justify-between items-start gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24] bg-[#140F3E]/70 px-2.5 py-1 rounded backdrop-blur-xs">
+                Track 01 · 6:42
+              </span>
+              <Music className="w-5 h-5 text-[#E89619] shrink-0 drop-shadow" />
             </div>
             <div className="relative z-20 space-y-2">
               <h3 className="font-serif-title text-xl font-bold group-hover:text-[#FBBF24] transition-colors">
                 Juya Ni (Transform Me)
               </h3>
-              <p className="text-xs text-stone-300 line-clamp-2">
+              <p className="text-xs text-stone-200 line-clamp-2">
                 Apostolic revival cry in Hausa calling hearts to personal consecration and Holy Spirit fire.
               </p>
               <div className="pt-2 flex items-center gap-2 text-xs text-[#FBBF24] font-medium">
@@ -485,18 +497,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Card 2: Kasar Bauchi Ta Yesu Ce */}
           <div 
             onClick={() => onNavigate('juya-ni')}
-            className="group rounded-xl overflow-hidden bg-[#231C64] text-white p-6 flex flex-col justify-between h-80 relative cursor-pointer shadow-md hover:scale-[1.02] transition-transform"
+            className="group rounded-xl overflow-hidden bg-[#231C64] text-white p-6 flex flex-col justify-between min-h-[19rem] sm:min-h-[20.5rem] lg:h-80 relative cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 border border-[#322A84]/50"
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
-            <div className="relative z-20 flex justify-between items-start">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24]">Track 04 · 7:04</span>
-              <MapPin className="w-5 h-5 text-[#E89619]" />
+            <img
+              src={bauchiSunriseBg}
+              alt="Golden sunrise breaking across the hills and valleys of Bauchi"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A28]/95 via-[#171247]/65 to-[#140F3E]/55 z-10" />
+            <div className="relative z-20 flex justify-between items-start gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24] bg-[#140F3E]/70 px-2.5 py-1 rounded backdrop-blur-xs">
+                Track 04 · 7:04
+              </span>
+              <MapPin className="w-5 h-5 text-[#E89619] shrink-0 drop-shadow" />
             </div>
             <div className="relative z-20 space-y-2">
               <h3 className="font-serif-title text-xl font-bold group-hover:text-[#FBBF24] transition-colors">
                 Kasar Bauchi Ta Yesu Ce
               </h3>
-              <p className="text-xs text-stone-300 line-clamp-2">
+              <p className="text-xs text-stone-200 line-clamp-2">
                 "From Alkaleri to Katagum, the land of Bauchi belongs to Jesus." Prophetic sound of light.
               </p>
               <div className="pt-2 flex items-center gap-2 text-xs text-[#FBBF24] font-medium">
@@ -509,18 +529,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Card 3: Majalisar Ruhu Fire Altar */}
           <div 
             onClick={() => onNavigate('ministries')}
-            className="group rounded-xl overflow-hidden bg-[#171247] text-white p-6 flex flex-col justify-between h-80 relative cursor-pointer shadow-md hover:scale-[1.02] transition-transform"
+            className="group rounded-xl overflow-hidden bg-[#171247] text-white p-6 flex flex-col justify-between min-h-[19rem] sm:min-h-[20.5rem] lg:h-80 relative cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 border border-[#322A84]/50"
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
-            <div className="relative z-20 flex justify-between items-start">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24]">Intercession · 24/7</span>
-              <Flame className="w-5 h-5 text-[#EA580C]" />
+            <img
+              src={apostolicFireBg}
+              alt="Candlelit sanctuary prayer altar during an overnight vigil"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A28]/95 via-[#171247]/65 to-[#140F3E]/55 z-10" />
+            <div className="relative z-20 flex justify-between items-start gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24] bg-[#140F3E]/70 px-2.5 py-1 rounded backdrop-blur-xs">
+                Intercession · 24/7
+              </span>
+              <Flame className="w-5 h-5 text-[#EA580C] shrink-0 drop-shadow" />
             </div>
             <div className="relative z-20 space-y-2">
               <h3 className="font-serif-title text-xl font-bold group-hover:text-[#FBBF24] transition-colors">
                 Majalisa Apostolic Fire Night
               </h3>
-              <p className="text-xs text-stone-300 line-clamp-2">
+              <p className="text-xs text-stone-200 line-clamp-2">
                 Unbroken prayer watches, prophetic declarations, and territorial intercession.
               </p>
               <div className="pt-2 flex items-center gap-2 text-xs text-[#FBBF24] font-medium">
@@ -532,18 +560,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Card 4: Biblical Discipleship */}
           <div 
             onClick={() => onNavigate('hbi')}
-            className="group rounded-xl overflow-hidden bg-[#231C64] text-white p-6 flex flex-col justify-between h-80 relative cursor-pointer shadow-md hover:scale-[1.02] transition-transform"
+            className="group rounded-xl overflow-hidden bg-[#231C64] text-white p-6 flex flex-col justify-between min-h-[19rem] sm:min-h-[20.5rem] lg:h-80 relative cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 border border-[#322A84]/50"
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
-            <div className="relative z-20 flex justify-between items-start">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24]">Discipleship</span>
-              <BookOpen className="w-5 h-5 text-[#E89619]" />
+            <img
+              src={kingdomPoliticsBg}
+              alt="Open Bible on a dark wooden lectern lit by a warm study lamp"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A28]/95 via-[#171247]/65 to-[#140F3E]/55 z-10" />
+            <div className="relative z-20 flex justify-between items-start gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24] bg-[#140F3E]/70 px-2.5 py-1 rounded backdrop-blur-xs">
+                Discipleship
+              </span>
+              <BookOpen className="w-5 h-5 text-[#E89619] shrink-0 drop-shadow" />
             </div>
             <div className="relative z-20 space-y-2">
               <h3 className="font-serif-title text-xl font-bold group-hover:text-[#FBBF24] transition-colors">
                 School of Kingdom Politics
               </h3>
-              <p className="text-xs text-stone-300 line-clamp-2">
+              <p className="text-xs text-stone-200 line-clamp-2">
                 Sound doctrine for righteous public policy, community development, and moral ethics.
               </p>
               <div className="pt-2 flex items-center gap-2 text-xs text-[#FBBF24] font-medium">
