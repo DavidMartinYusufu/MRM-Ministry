@@ -96,13 +96,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
               {/* Dual Action Buttons (10% Gold Accent) */}
               <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
+                {/* <button
                   onClick={() => onNavigate('politics')}
                   className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-md inline-flex items-center gap-2"
                 >
                   <span>Register in Bauchi Forum (20 LGAs)</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
+                </button> */}
 
                 <button
                   onClick={onOpenSupport}
@@ -299,13 +299,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 The National APC Christian Leaders Forum, Bauchi State Chapter. Organized across all 20 LGAs and wards: "Register. Be counted. Build Bauchi together."
               </p>
             </div>
-            <button
+            {/* <button
               onClick={() => onNavigate('politics')}
               className="text-xs font-bold text-[#231C64] hover:text-[#171247] inline-flex items-center gap-1.5 self-start"
             >
               <span>Find Your LGA & Ward Team</span>
               <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            </button> */}
           </div>
 
         </div>
@@ -717,12 +717,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               "Through our lifestyle and Gospel missions’ outreaches, we desire to see the Holy Spirit transforming the lives of 100 million young people into the image of Jesus Christ, beginning from the Hausa-Fulani speaking communities of Northern Nigeria to the entire Continent of Africa at large."
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-3">
-              <button
+              {/* <button
                 onClick={() => onNavigate('politics')}
                 className="px-6 py-2.5 bg-[#E89619] hover:bg-[#D1830E] text-white font-semibold text-xs rounded transition-colors shadow-sm"
               >
                 Visit Bauchi State Politics Forum
-              </button>
+              </button> */}
               <button
                 onClick={onOpenSupport}
                 className="px-6 py-2.5 bg-[#171247] hover:bg-[#140F3E] text-white border border-[#322A84] font-semibold text-xs rounded transition-colors"
@@ -764,7 +764,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
             <div className="mt-4 pt-3 border-t border-[#E7E3DA] text-[11px] text-[#666170] flex justify-between items-center">
               <span>By Apostle's Secretariat</span>
-              <button onClick={() => onNavigate('politics')} className="text-[#231C64] font-bold">Read →</button>
+              {/* <button onClick={() => onNavigate('politics')} className="text-[#231C64] font-bold">Read →</button> */}
             </div>
           </div>
 

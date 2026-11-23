@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'hbi', label: 'Bible Institute' },
     { id: 'ministries', label: 'Outreaches' },
     { id: 'juya-ni', label: 'Juya Ni' },
-    { id: 'politics', label: 'Kingdom Politics' },
+    // { id: 'politics', label: 'Kingdom Politics' },
   ];
 
   const handleNavClick = (id: string) => {
@@ -63,13 +63,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Renewed Hope Diaspora</span>
               <ExternalLink className="w-3 h-3 text-[#FBBF24]" />
             </a>
-            <span className="text-[#322A84]" aria-hidden="true">·</span>
+            {/* <span className="text-[#322A84]" aria-hidden="true">·</span>
             <button 
               onClick={() => handleNavClick('politics')}
               className="text-[#FBBF24] hover:text-white font-medium cursor-pointer transition-colors whitespace-nowrap"
             >
               Bauchi 20 LGAs Forum →
-            </button>
+            </button> */}
           </div>
         </div>
       </aside>
@@ -153,13 +153,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden xl:inline">Support</span>
             </button>
 
-            {/* 10% High-Intent Accent Button */}
-            <button
+            {/* 10% High-Intent Accent Button (Kingdom Politics — commented out for later use) */}
+            {/* <button
               onClick={() => handleNavClick('politics')}
               className="hidden sm:inline-flex items-center px-3.5 xl:px-4 py-2 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors whitespace-nowrap shadow-sm cursor-pointer"
             >
               Register in Bauchi
-            </button>
+            </button> */}
 
             {/* Mobile & Tablet menu toggle */}
             <button
@@ -195,12 +195,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
 
             <div className="pt-3 border-t border-[#E7E3DA] flex flex-col gap-2">
-              <button
+              {/* <button
                 onClick={() => handleNavClick('politics')}
                 className="sm:hidden w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md shadow-sm cursor-pointer"
               >
                 Register in Bauchi (20 LGAs)
-              </button>
+              </button> */}
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);

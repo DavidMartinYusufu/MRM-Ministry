@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({
               Ministry Subdomains & Portals
             </h4>
             <ul className="space-y-2 text-xs text-stone-400">
-              <li>
+              {/* <li>
                 <button 
                   onClick={() => onNavigate('politics')} 
                   className="hover:text-[#FBBF24] text-left transition-colors flex items-center justify-between w-full"
@@ -126,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <span>Kingdom Politics (Bauchi 20 LGAs)</span>
                   <span className="text-[10px] text-stone-500">invite.mrm</span>
                 </button>
-              </li>
+              </li> */}
               <li>
                 <button 
                   onClick={() => onNavigate('hbi')} 
@@ -193,7 +193,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <span className="italic">Righteousness exalts a nation.</span>
               </div>
             </div>
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <button
                 onClick={() => onNavigate('politics')}
                 className="text-xs font-semibold text-[#FBBF24] hover:text-white inline-flex items-center gap-1"
@@ -201,7 +201,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <span>Find Your LGA & Ward Team</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
-            </div>
+            </div> */}
           </div>
 
           {/* Col 4: Quick Engagement */}

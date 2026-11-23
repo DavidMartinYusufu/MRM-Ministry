@@ -80,13 +80,13 @@ export const HbiView: React.FC<HbiViewProps> = ({
               >
                 Apply for Enrollment
               </button>
-              <button
+              {/* <button
                 onClick={() => onNavigate('politics')}
                 className="px-6 py-2.5 text-xs font-semibold text-stone-200 bg-[#231C64] hover:bg-[#171247] border border-[#322A84] rounded transition-colors inline-flex items-center gap-1.5"
               >
                 <span>Explore School of Kingdom Politics</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#FBBF24]" />
-              </button>
+              </button> */}
             </div>
           </div>
 
@@ -179,7 +179,7 @@ export const HbiView: React.FC<HbiViewProps> = ({
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-[#E7E3DA] flex items-center justify-between">
-                  {isKingdomPolitics ? (
+                  {/* {isKingdomPolitics ? (
                     <button
                       onClick={() => onNavigate('politics')}
                       className="text-xs font-bold text-[#231C64] hover:text-[#171247] inline-flex items-center gap-1"
@@ -187,7 +187,7 @@ export const HbiView: React.FC<HbiViewProps> = ({
                       <span>Connect to Bauchi Forum</span>
                       <ArrowRight className="w-3 h-3" />
                     </button>
-                  ) : (
+                  ) : ( */}
                     <button
                       onClick={() => {
                         setTargetSchool(school.name);
@@ -197,7 +197,7 @@ export const HbiView: React.FC<HbiViewProps> = ({
                     >
                       Enroll in School →
                     </button>
-                  )}
+                  {/* )} */}
 
                   <button
                     onClick={() => {
