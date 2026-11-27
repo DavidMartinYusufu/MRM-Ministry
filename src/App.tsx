@@ -113,6 +113,7 @@ export default function App() {
 
         {activeTab === 'ministries' && (
           <MinistriesView
+            onNavigate={setActiveTab}
             onOpenInvite={() => setInviteModalOpen(true)}
             onOpenPrayer={() => setPrayerModalOpen(true)}
             onOpenSupport={() => setSupportModalOpen(true)}

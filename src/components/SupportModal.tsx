@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Heart, Copy, Check, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { X, Heart, Copy, Check, CheckCircle2, Building2, Smartphone } from 'lucide-react';
+import { MINISTRY_INFO } from '../data/ministryData';
 
 interface SupportModalProps {
   isOpen: boolean;
@@ -17,22 +18,18 @@ export const SupportModal: React.FC<SupportModalProps> = ({
   const [donorName, setDonorName] = useState('');
   const [donorPhone, setDonorPhone] = useState('');
   const [donorEmail, setDonorEmail] = useState('');
-  const [targetProject, setTargetProject] = useState('Frontier Hausa-Fulani Rural Missions');
+  const [targetProject, setTargetProject] = useState('Missions & Hausa-Speaking Rural Outreach');
   const [amount, setAmount] = useState('₦25,000');
   const [frequency, setFrequency] = useState('One-Time');
-  const [copiedBank, setCopiedBank] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const bankDetails = {
-    bankName: 'First Bank of Nigeria',
-    accountName: 'Majalisar Ruhu Mai Tsarki Outreach Ministries Inc',
-    accountNumber: '2034891102',
-  };
+  const { zenith, opay } = MINISTRY_INFO.banking;
 
-  const copyAccount = () => {
-    navigator.clipboard?.writeText(bankDetails.accountNumber);
-    setCopiedBank(true);
-    setTimeout(() => setCopiedBank(false), 2000);
+  const copyValue = (key: string, value: string) => {
+    navigator.clipboard?.writeText(value);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   const handlePledgeSubmit = (e: React.FormEvent) => {
@@ -55,10 +52,10 @@ export const SupportModal: React.FC<SupportModalProps> = ({
         <div className="bg-[#171247] text-white px-6 py-4 flex items-center justify-between border-b border-[#231C64]">
           <div>
             <span className="text-[10px] uppercase font-mono tracking-wider text-[#FBBF24] font-bold block">
-              Kingdom Partnership & Stewardship · support.mrm.com.ng
+              Partner With Us · Sowing a Seed of Love
             </span>
             <h3 className="font-serif-title text-xl font-bold text-white">
-              Support Vision 20/2107
+              Support the Ministry
             </h3>
           </div>
           <button
@@ -71,53 +68,111 @@ export const SupportModal: React.FC<SupportModalProps> = ({
         </div>
 
         <div className="p-6 overflow-y-auto space-y-5 text-xs">
-          {/* Official Bank Account Information */}
-          <div className="bg-white p-4 rounded-xl border border-[#E7E3DA] shadow-2xs space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-[#666170] uppercase tracking-wider">
-                Official Ministry Account
-              </span>
-              <button
-                type="button"
-                onClick={copyAccount}
-                className="text-xs font-bold text-[#231C64] hover:underline inline-flex items-center gap-1"
-              >
-                {copiedBank ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedBank ? 'Copied Number!' : 'Copy Account'}</span>
-              </button>
+          <p className="text-[#44403C] leading-relaxed">
+            You can be part of what God is doing by sowing a seed of love towards advancing the Gospel, strengthening biblical discipleship, empowering young people, supporting missions, developing leaders and promoting community transformation.
+          </p>
+
+          {/* Official Ministry Banking Details */}
+          <div className="space-y-3">
+            {/* Zenith Bank */}
+            <div className="bg-white p-4 rounded-xl border border-[#E7E3DA] shadow-2xs space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold text-[#171247] uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#E89619]" />
+                  <span>{zenith.bankName}</span>
+                </span>
+                <span className="text-[10px] font-mono text-[#666170] bg-[#FAF9F6] px-2 py-0.5 rounded border border-[#E7E3DA]">
+                  SWIFT: {zenith.swiftCode}
+                </span>
+              </div>
+
+              <div className="text-[11px] font-semibold text-[#18161B]">
+                Account Name: {zenith.accountName}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div className="p-2.5 bg-[#FAF9F6] rounded-lg border border-[#E7E3DA] flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] text-[#666170] block">Naira Account</span>
+                    <span className="font-mono font-bold text-sm text-[#171247]">{zenith.nairaAccount}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyValue('zenith-ngn', zenith.nairaAccount)}
+                    className="text-[11px] font-bold text-[#231C64] hover:underline inline-flex items-center gap-1 shrink-0"
+                  >
+                    {copiedKey === 'zenith-ngn' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedKey === 'zenith-ngn' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="p-2.5 bg-[#FAF9F6] rounded-lg border border-[#E7E3DA] flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] text-[#666170] block">Dollar Account (USD)</span>
+                    <span className="font-mono font-bold text-sm text-[#171247]">{zenith.dollarAccount}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyValue('zenith-usd', zenith.dollarAccount)}
+                    className="text-[11px] font-bold text-[#231C64] hover:underline inline-flex items-center gap-1 shrink-0"
+                  >
+                    {copiedKey === 'zenith-usd' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedKey === 'zenith-usd' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div className="text-[#18161B]">
-              <div className="text-lg font-bold font-mono tracking-wider text-[#171247]">{bankDetails.accountNumber}</div>
-              <div className="text-xs font-semibold">{bankDetails.accountName}</div>
-              <div className="text-xs text-[#666170]">{bankDetails.bankName}</div>
+            {/* OPay */}
+            <div className="bg-white p-4 rounded-xl border border-[#E7E3DA] shadow-2xs space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold text-[#171247] uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <Smartphone className="w-3.5 h-3.5 text-[#E89619]" />
+                  <span>{opay.bankName}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyValue('opay', opay.accountNumber)}
+                  className="text-[11px] font-bold text-[#231C64] hover:underline inline-flex items-center gap-1"
+                >
+                  {copiedKey === 'opay' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedKey === 'opay' ? 'Copied Number!' : 'Copy Account'}</span>
+                </button>
+              </div>
+              <div className="text-base font-bold font-mono tracking-wider text-[#171247]">
+                {opay.accountNumber}
+              </div>
+              <div className="text-[11px] font-semibold text-[#18161B]">
+                Account Name: {opay.accountName}
+              </div>
             </div>
           </div>
 
           {submitted ? (
             <div className="py-8 text-center space-y-2">
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-              <h4 className="font-bold text-[#171247] text-base">Pledge Received!</h4>
+              <h4 className="font-bold text-[#171247] text-base">Partnership Pledge Received!</h4>
               <p className="text-[#666170] leading-relaxed">
-                Thank you, {donorName}. Your covenant pledge to sponsor <strong className="font-semibold">{targetProject}</strong> has been noted. May the Lord multiply your seed sown (2 Cor. 9:10).
+                Thank you, {donorName}. Your seed of love towards <strong className="font-semibold">{targetProject}</strong> has been noted. May God bless and keep you.
               </p>
             </div>
           ) : (
-            <form onSubmit={handlePledgeSubmit} className="space-y-4">
+            <form onSubmit={handlePledgeSubmit} className="space-y-4 pt-2 border-t border-[#E7E3DA]">
               <div className="space-y-1">
                 <label className="block font-semibold text-[#18161B]">
-                  Select Cause / Project
+                  Partnership Area
                 </label>
                 <select
                   value={targetProject}
                   onChange={(e) => setTargetProject(e.target.value)}
                   className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64] bg-white"
                 >
-                  <option value="Frontier Hausa-Fulani Rural Missions">Frontier Hausa-Fulani Rural Missions</option>
-                  <option value="Youth Vocational Skill Toolkits & Agribusiness">Youth Vocational Skill Toolkits & Agribusiness</option>
-                  <option value="Holy Ghost Bible Institute (HBI) Student Scholarships">Holy Ghost Bible Institute (HBI) Student Scholarships</option>
-                  <option value="Juya Ni Audio Cards & Indigenous Literature Distribution">Juya Ni Audio Cards & Indigenous Literature Distribution</option>
-                  <option value="General Ministry & Sanctuary Development">General Ministry & Sanctuary Development</option>
+                  <option value="Missions & Hausa-Speaking Rural Outreach">Missions & Hausa-Speaking Rural Outreach (Nigeria, Chad, Niger, Cameroon)</option>
+                  <option value="Holy Ghost Bible Institute (HBI) Scholarships">Holy Ghost Bible Institute (HBI) Training & Scholarships</option>
+                  <option value="MATASA Initiative for Sustainable Transformation (MIST)">MATASA Initiative for Sustainable Transformation (MIST)</option>
+                  <option value="Digital Evangelism & 100+ Free Hausa Audio Teachings">Digital Evangelism & Free Hausa Audio Teachings</option>
+                  <option value="Night to Shine & Community Inclusion">Night to Shine & Community Development</option>
+                  <option value="General Ministry & Programme Support">General Ministry & Programme Support</option>
                 </select>
               </div>
 
@@ -132,22 +187,23 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                     placeholder="e.g. ₦10,000, $50..."
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64]"
+                    className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64] bg-white"
                   />
                 </div>
 
                 <div>
                   <label className="block font-semibold text-[#18161B] mb-1">
-                    Frequency
+                    Partnership Type
                   </label>
                   <select
                     value={frequency}
                     onChange={(e) => setFrequency(e.target.value)}
                     className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64] bg-white"
                   >
-                    <option value="One-Time">One-Time Contribution</option>
-                    <option value="Monthly Covenant Partner">Monthly Covenant Partner</option>
-                    <option value="Quarterly Outreach Sponsor">Quarterly Outreach Sponsor</option>
+                    <option value="One-Time">One-Time Seed</option>
+                    <option value="Monthly Partner">Monthly Partner</option>
+                    <option value="Quarterly Partner">Quarterly Partner</option>
+                    <option value="Volunteering / Professional Assistance">Volunteering / Professional Assistance</option>
                   </select>
                 </div>
               </div>
@@ -163,7 +219,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                     placeholder="Name"
                     value={donorName}
                     onChange={(e) => setDonorName(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64]"
+                    className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64] bg-white"
                   />
                 </div>
 
@@ -174,30 +230,30 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                   <input
                     type="tel"
                     required
-                    placeholder="080... or +234..."
+                    placeholder="+234..."
                     value={donorPhone}
                     onChange={(e) => setDonorPhone(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64]"
+                    className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64] bg-white"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block font-semibold text-[#18161B] mb-1">
-                  Email (Optional for Receipt)
+                  Email (Optional)
                 </label>
                 <input
                   type="email"
-                  placeholder="donor@example.com"
+                  placeholder="partner@example.com"
                   value={donorEmail}
                   onChange={(e) => setDonorEmail(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64]"
+                  className="w-full px-3 py-2 border border-[#E7E3DA] rounded-md focus:ring-1 focus:ring-[#231C64] bg-white"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] text-[#666170]">
-                  Enquiries: majalisa2050@gmail.com
+                  {MINISTRY_INFO.contacts.phone} · {MINISTRY_INFO.contacts.email}
                 </span>
                 <button
                   type="submit"

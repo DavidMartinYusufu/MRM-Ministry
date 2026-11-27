@@ -67,7 +67,7 @@ export const HbiView: React.FC<HbiViewProps> = ({
             </h1>
 
             <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-3xl">
-              Founded by the Apostle to turn raw youth passion into mature spiritual character, ministerial capability, practical enterprise, and righteous governance across Northern Nigeria.
+              Holy Ghost Bible Institute is our biblical, theological and ministerial training expression—committed to equipping believers and emerging ministers with sound biblical knowledge, godly character, spiritual formation and practical ministry skills to serve Christ faithfully.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({
               Subscribe to Get Latest Updates & News
             </h3>
             <p className="text-xs text-stone-400">
-              Receive monthly mission reports, intercessory alerts, and Bauchi State civic bulletins.
+              Receive teachings, mission reports from Chad, Niger, Cameroon & North-East Nigeria, and programme updates.
             </p>
           </div>
 
@@ -86,28 +86,28 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
               <div>
                 <span className="font-serif-title text-base font-bold text-white block leading-tight">
-                  Majalisar Ruhu Mai Tsarki
+                  Majalisan Ruhu Maitsarki Outreach Ministries Inc.
                 </span>
-                <span className="text-[11px] text-[#FBBF24]">Holy Ghost Parliament Nigeria</span>
+                <span className="text-[11px] text-[#FBBF24]">Holy Ghost Parliament Nigeria · Est. 31 Dec 2000</span>
               </div>
             </div>
 
             <p className="text-xs text-stone-400 leading-relaxed">
-              A Christian Youth inter-denominational outreach and transformation movement. Reconciliation and Transformation (2 Cor. 5:18-19, Rom. 12:1-2).
+              Motto: Reconciliation and Transformation. Raising a generation that knows the Person, carries the Presence and manifests the Power of the Holy Spirit.
             </p>
 
             <div className="pt-2 text-xs space-y-1.5 text-stone-300">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#E89619]" />
-                <span>08061557035 · 08072448718 · 08085844858</span>
+                <Phone className="w-3.5 h-3.5 text-[#E89619] shrink-0" />
+                <span>+2348061557035</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#E89619]" />
+                <Mail className="w-3.5 h-3.5 text-[#E89619] shrink-0" />
                 <span>majalisa2050@gmail.com</span>
               </div>
               <div className="flex items-center gap-2">
-                <Globe className="w-3.5 h-3.5 text-[#E89619]" />
-                <span>mrm.com.ng</span>
+                <Globe className="w-3.5 h-3.5 text-[#E89619] shrink-0" />
+                <span>Bauchi State, North-East Nigeria</span>
               </div>
             </div>
           </div>
@@ -150,8 +150,8 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('ministries')} 
                   className="hover:text-[#FBBF24] text-left transition-colors flex items-center justify-between w-full"
                 >
-                  <span>The Maidens & The Priests Wings</span>
-                  <span className="text-[10px] text-stone-500">maidens/priests</span>
+                  <span>Maidens & Spirit Controlled Men</span>
+                  <span className="text-[10px] text-stone-500">Fellowships</span>
                 </button>
               </li>
               <li>
@@ -159,8 +159,8 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('ministries')} 
                   className="hover:text-[#FBBF24] text-left transition-colors flex items-center justify-between w-full"
                 >
-                  <span>Outreaches & Missions</span>
-                  <span className="text-[10px] text-stone-500">outreach.mrm</span>
+                  <span>MIST, Night to Shine & Outreaches</span>
+                  <span className="text-[10px] text-stone-500">12 Expressions</span>
                 </button>
               </li>
               <li>
@@ -168,29 +168,28 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('about')} 
                   className="hover:text-[#FBBF24] text-left transition-colors flex items-center justify-between w-full"
                 >
-                  <span>Spiritual Fatherhood & Heritage</span>
-                  <span className="text-[10px] text-stone-500">fatherhood.mrm</span>
+                  <span>Who We Are & 10 Convictions</span>
+                  <span className="text-[10px] text-stone-500">About</span>
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Kingdom Politics & Civic Action */}
+          {/* Col 3: Partner With Us & Official Banking Details */}
           <div>
             <h4 className="font-serif-title text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Civic Action: Bauchi State
+              Partner With Us (Seed of Love)
             </h4>
-            <p className="text-xs text-stone-400 leading-relaxed mb-3">
-              The National APC Christian Leaders Forum of Nigeria, Bauchi State Chapter. Organised, informed, respected, and counted across all 3 Senatorial Districts and 20 LGAs.
-            </p>
-            <div className="text-xs text-stone-300 space-y-1.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[#FBBF24] font-medium">Jeremiah 29:7:</span>
-                <span className="italic">Seek the peace of the city.</span>
+            <div className="text-xs text-stone-300 space-y-3 leading-relaxed">
+              <div className="p-3 rounded-lg bg-[#231C64]/60 border border-[#322A84] space-y-1">
+                <span className="text-[#FBBF24] font-bold block">Zenith Bank</span>
+                <div>Naira: <span className="font-mono text-white">229825461</span> · USD: <span className="font-mono text-white">5075646678</span></div>
+                <div className="text-[11px] text-stone-400">SWIFT: ZEIBNGLA · MAJALISAN RUHU MAI TSARKI OUTREACH</div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[#FBBF24] font-medium">Proverbs 14:34:</span>
-                <span className="italic">Righteousness exalts a nation.</span>
+              <div className="p-3 rounded-lg bg-[#231C64]/60 border border-[#322A84] space-y-1">
+                <span className="text-[#FBBF24] font-bold block">OPay</span>
+                <div>Acct: <span className="font-mono text-white">8072448718</span></div>
+                <div className="text-[11px] text-stone-400">MAJALISAN RUHU MAITSARKI OUTREACH MINISTRIES</div>
               </div>
             </div>
             {/* <div className="mt-4">
@@ -214,24 +213,24 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={onOpenInvite}
                 className="w-full text-left px-3.5 py-2 text-xs bg-[#231C64] hover:bg-[#322A84] text-stone-200 rounded transition-colors"
               >
-                Invite the Apostle to Your City/Church
+                Invite the Apostle / Enquiries
               </button>
               <button
                 onClick={onOpenPrayer}
                 className="w-full text-left px-3.5 py-2 text-xs bg-[#231C64] hover:bg-[#322A84] text-stone-200 rounded transition-colors"
               >
-                Submit a Prayer Request to the Altar
+                Submit a Prayer Request
               </button>
               <button
                 onClick={onOpenSupport}
                 className="w-full text-left px-3.5 py-2 text-xs bg-[#E89619] hover:bg-[#D1830E] text-white font-semibold rounded transition-colors flex items-center justify-between shadow-sm"
               >
-                <span>Support Vision 20/2107</span>
+                <span>Sowing a Seed of Love</span>
                 <Heart className="w-3.5 h-3.5 fill-current" />
               </button>
             </div>
             <div className="pt-2 text-[11px] text-stone-400">
-              Vision 20/2107: Reaching 100 Million young people across Hausa-Fulani communities and Africa by 2107.
+              100 million young people transformed into the image of Jesus Christ, beginning in Northern Nigeria.
             </div>
           </div>
         </div>
@@ -239,14 +238,14 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-[#231C64] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400 text-center sm:text-left">
           <div>
-            © {new Date().getFullYear()} Majalisar Ruhu Mai Tsarki Outreach Ministries Inc. All rights reserved.
+            © {new Date().getFullYear()} Majalisan Ruhu Maitsarki Outreach Ministries Inc. (Holy Ghost Parliament Nigeria).
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 text-stone-300">
-            <span>Reconciliation & Transformation</span>
+            <span>Motto: Reconciliation & Transformation</span>
             <span aria-hidden="true">·</span>
-            <span>Bauchi State, Nigeria</span>
+            <span>Bauchi State, North-East Nigeria</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#FBBF24]">mrm.com.ng</span>
+            <span className="text-[#FBBF24]">God bless and keep you</span>
           </div>
         </div>
       </div>

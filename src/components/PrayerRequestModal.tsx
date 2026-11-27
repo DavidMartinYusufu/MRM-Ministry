@@ -62,7 +62,7 @@ export const PrayerRequestModal: React.FC<PrayerRequestModalProps> = ({
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
               <h4 className="font-bold text-[#171247] text-base">Placed Upon the Altar</h4>
               <p className="text-[#666170] leading-relaxed">
-                Your petition under <strong className="font-semibold">{category}</strong> has been transmitted directly to the Majalisar Ruhu Mai Tsarki 24/7 Intercessory Night Watch altar. We agree with you in prayer in Jesus' name.
+                Your petition under <strong className="font-semibold">{category}</strong> has been received by Majalisan Ruhu Maitsarki Outreach Ministries Inc. (Holy Ghost Parliament Nigeria). We agree with you in prayer in Jesus' name.
               </p>
             </div>
           ) : (
@@ -70,7 +70,7 @@ export const PrayerRequestModal: React.FC<PrayerRequestModalProps> = ({
               <div className="p-3 bg-[#F1EFF9] rounded-xl border border-[#231C64]/20 text-[#171247] text-[11px] leading-relaxed flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#E89619] shrink-0 mt-0.5" />
                 <span>
-                  All prayer requests are handled with absolute pastoral confidentiality by the consecrated intercessors of The Holy Ghost Parliament.
+                  All prayer requests are handled with pastoral confidentiality by the intercessors of Holy Ghost Parliament Nigeria.
                 </span>
               </div>
 

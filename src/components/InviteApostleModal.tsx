@@ -211,7 +211,7 @@ export const InviteApostleModal: React.FC<InviteApostleModalProps> = ({
 
               <div className="pt-2 flex items-center justify-between">
                 <span className="text-[11px] text-[#666170]">
-                  Direct Line: 08061557035
+                  Direct Line: +2348061557035 · majalisa2050@gmail.com
                 </span>
                 <button
                   type="submit"

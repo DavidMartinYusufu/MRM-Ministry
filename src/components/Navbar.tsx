@@ -49,9 +49,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-0.5 text-stone-200">
             <span className="font-bold text-[#FBBF24] inline-flex items-center gap-1 whitespace-nowrap">
               <Flame className="w-3.5 h-3.5 text-[#EA580C] fill-current shrink-0" />
-              VISION 20/2107:
+              EST. 31 DEC 2000 · RECONCILIATION & TRANSFORMATION:
             </span>
-            <span>Transforming 100 Million Young People into the Image of Christ</span>
+            <span>Raising a generation that knows the Person, carries the Presence and manifests the Power of the Holy Spirit</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-stone-300 shrink-0">
             <a 
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             <div className="min-w-0">
               <div className="font-serif-title text-sm sm:text-base xl:text-lg font-bold tracking-tight text-[#171247] whitespace-nowrap leading-none truncate">
-                Majalisar Ruhu Mai Tsarki
+                Majalisan Ruhu Maitsarki
               </div>
               <div className="text-[10px] xl:text-[11px] text-[#666170] font-medium tracking-wide mt-1 whitespace-nowrap truncate">
                 Holy Ghost Parliament Nigeria
