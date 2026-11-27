@@ -43,8 +43,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      {/* 30% Structural Secondary: Deep Globe Indigo Announcement Bar */}
-      <aside aria-label="Announcement" className="bg-[#171247] text-stone-200 text-xs py-2 px-4 border-b border-[#231C64]">
+      {/* 30% Structural Secondary: Deep Globe Indigo Announcement Bar (Desktop only) */}
+      <aside aria-label="Announcement" className="hidden lg:block bg-[#171247] text-stone-200 text-xs py-2 px-4 border-b border-[#231C64]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-0.5 text-stone-200">
             <span className="font-bold text-[#FBBF24] inline-flex items-center gap-1 whitespace-nowrap">
