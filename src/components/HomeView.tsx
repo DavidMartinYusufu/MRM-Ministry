@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
   Flame, 
-  Heart, 
   BookOpen, 
   Music, 
   MapPin, 
@@ -91,9 +90,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                 <button
                   onClick={onOpenSupport}
-                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-lg transition-colors shadow-md inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-lg transition-colors shadow-md inline-flex items-center justify-center cursor-pointer"
                 >
-                  <Heart className="w-4 h-4 fill-current shrink-0" />
                   <span>Partner / Sow a Seed</span>
                 </button>
 
