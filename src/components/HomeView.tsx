@@ -78,8 +78,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {MINISTRY_INFO.tagline}
               </p>
 
-              {/* Action Buttons (2 primary buttons; Kingdom Politics link commented out for later use) */}
-              <div className="pt-1 flex flex-wrap items-center gap-3">
+              {/* Action Buttons (2 primary buttons side-by-side on all viewports; Kingdom Politics link commented out for later use) */}
+              <div className="pt-1 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
                 {/* <button
                   onClick={() => onNavigate('politics')}
                   className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-md inline-flex items-center gap-2"
@@ -90,17 +90,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                 <button
                   onClick={onOpenSupport}
-                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-lg transition-colors shadow-md inline-flex items-center justify-center cursor-pointer"
+                  className="w-full sm:w-auto px-2.5 sm:px-6 py-3 text-[11px] sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-lg transition-colors shadow-md inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
                 >
                   <span>Partner / Sow a Seed</span>
                 </button>
 
                 <button
                   onClick={() => onNavigate('about')}
-                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#322A84]/70 hover:bg-[#322A84] border border-[#E89619]/40 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-2.5 sm:px-6 py-3 text-[11px] sm:text-sm font-semibold text-white bg-[#322A84]/70 hover:bg-[#322A84] border border-[#E89619]/40 rounded-lg transition-colors inline-flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap cursor-pointer"
                 >
                   <span>About the Ministry</span>
-                  <ChevronRight className="w-4 h-4 shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
               </div>
 
