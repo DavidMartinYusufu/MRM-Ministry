@@ -37,8 +37,8 @@ export interface AlbumTrack {
   trackNumber: number;
   title: string;
   duration: string;
-  language: string;
-  theme: string;
+  audioUrl: string;
+  fileName: string;
 }
 
 export const MINISTRY_INFO = {
@@ -500,20 +500,99 @@ export const MINISTRY_PROGRAMS: ProgramItem[] = [
 ];
 
 export const JUYA_NI_ALBUM = {
-  title: 'Juya Ni',
-  subtitle: 'Music Ministry · Gospel Album',
-  meaning: 'Juya Ni is Hausa for "Transform Me / Turn Me Around"',
-  releaseYear: 'Official Release',
-  artist: 'Majalisan Ruhu Maitsarki Music Ministry',
-  description:
-    'Our Music Ministry uses Gospel music as an expression of worship, evangelism, encouragement and the proclamation of the message of Jesus Christ. Through songwriting, recording, production and distribution—including the widely known JUYA NI album—we communicate biblical truths and direct hearts towards God.',
+  title: 'JUYA NI',
+  artist: 'Apostle Daniel Yusuf Adamu',
   tracks: [
-    { trackNumber: 1, title: 'Juya Ni (Transform Me)', duration: '6:42', language: 'Hausa & English', theme: 'Personal surrender and Holy Spirit fire' },
-    { trackNumber: 2, title: 'Majalisar Ruhu (The Spirit Parliament)', duration: '8:15', language: 'Hausa', theme: 'Communion of the saints and holy throne room intercession' },
-    { trackNumber: 3, title: 'Ya Yesu Mai Iko (Jesus the Mighty)', duration: '5:28', language: 'Hausa', theme: 'Exaltation of Christ’s supremacy over all lands' },
-    { trackNumber: 4, title: 'Kasar Bauchi Ta Yesu Ce (Bauchi Belongs to Jesus)', duration: '7:04', language: 'Hausa & English', theme: 'Territorial claim for light, peace and righteousness' },
-    { trackNumber: 5, title: 'Altar of Fire', duration: '9:12', language: 'English & Tongues', theme: 'Priestly continuous night watch' },
-    { trackNumber: 6, title: 'Reconciliation Song', duration: '5:50', language: 'Hausa & English', theme: '2 Corinthians 5:18 gospel mandate' },
-    { trackNumber: 7, title: 'Zuciyata Ga Ka (My Heart is Yours)', duration: '6:35', language: 'Hausa', theme: 'Consecration and purity' },
-  ],
+    {
+      trackNumber: 1,
+      title: 'Sunan Wani Yaro',
+      duration: '5:21',
+      audioUrl: '/assets/aistudio/Sunan_Wani_Yaro_f592d554.mp3',
+      fileName: 'Sunan Wani Yaro.mp3',
+    },
+    {
+      trackNumber: 2,
+      title: 'I Will Testify',
+      duration: '5:24',
+      audioUrl: '/assets/aistudio/I_Will_Testify_89b4f327.mp3',
+      fileName: 'I Will Testify.mp3',
+    },
+    {
+      trackNumber: 3,
+      title: 'Smile Again',
+      duration: '4:35',
+      audioUrl: '/assets/aistudio/Smile_Again_929cab5e.mp3',
+      fileName: 'Smile Again.mp3',
+    },
+    {
+      trackNumber: 4,
+      title: 'Windows of Heaven',
+      duration: '4:39',
+      audioUrl: '/assets/aistudio/Windows_of_Heaven_b783711b.mp3',
+      fileName: 'Windows of Heaven.mp3',
+    },
+    {
+      trackNumber: 5,
+      title: 'Open Gospel Highlife',
+      duration: '5:02',
+      audioUrl: '/assets/aistudio/Open_Gospel_Highlife_93af6014.mp3',
+      fileName: 'Open Gospel Highlife.mp3',
+    },
+    {
+      trackNumber: 6,
+      title: 'Bazan Ji Tsoro Ba',
+      duration: '4:54',
+      audioUrl: '/assets/aistudio/Bazan_Ji_Tsoro_Ba_3b240bdc.mp3',
+      fileName: 'Bazan Ji Tsoro Ba.mp3',
+    },
+    {
+      trackNumber: 7,
+      title: 'Yesu Gurasan Rai',
+      duration: '4:39',
+      audioUrl: '/assets/aistudio/Yesu_Gurasan_Rai_3aac5fc6.mp3',
+      fileName: 'Yesu Gurasan Rai.mp3',
+    },
+    {
+      trackNumber: 8,
+      title: 'Rufin Asiri Na',
+      duration: '5:51',
+      audioUrl: '/assets/aistudio/Rufin_Asiri_Na_f5952040.mp3',
+      fileName: 'Rufin Asiri Na.mp3',
+    },
+    {
+      trackNumber: 9,
+      title: 'Juya Ni',
+      duration: '6:05',
+      audioUrl: '/assets/aistudio/Juya_Ni_76a4d4cd.mp3',
+      fileName: 'Juya Ni.mp3',
+    },
+    {
+      trackNumber: 10,
+      title: 'Yesu Ya Karbe Ni',
+      duration: '6:25',
+      audioUrl: '/assets/aistudio/Yesu_Ya_Karbe_Ni_63c42c8b.mp3',
+      fileName: 'Yesu Ya Karbe Ni.mp3',
+    },
+    {
+      trackNumber: 11,
+      title: 'Na Ba Ka Raina',
+      duration: '4:31',
+      audioUrl: '/assets/aistudio/Na_Ba_Ka_Raina_14bed780.mp3',
+      fileName: 'Na Ba Ka Raina.mp3',
+    },
+    {
+      trackNumber: 12,
+      title: 'Naji Kiran Ka',
+      duration: '5:18',
+      audioUrl: '/assets/aistudio/Naji_Kiran_Ka_efd58d15.mp3',
+      fileName: 'Naji Kiran Ka.mp3',
+    },
+    {
+      trackNumber: 13,
+      title: 'Raina Na Bada Shi',
+      duration: '4:20',
+      audioUrl: '/assets/aistudio/Raina_Na_Bada_Shi_c8da6c1b.mp3',
+      fileName: 'Raina Na Bada Shi.mp3',
+    },
+  ] as AlbumTrack[],
 };
