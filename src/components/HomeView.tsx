@@ -7,7 +7,6 @@ import {
   MapPin, 
   ChevronRight, 
   Users, 
-  Send,
   Calendar,
   Play,
   GraduationCap,
@@ -58,35 +57,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
       
       {/* 1. Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8">
-        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white p-6 sm:p-10 lg:p-14 xl:p-16 relative overflow-hidden shadow-xl border border-[#322A84]/40">
+        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#171247] via-[#231C64] to-[#140F3E] text-white p-5 sm:p-10 lg:p-14 xl:p-16 relative overflow-hidden shadow-xl border border-[#322A84]/40">
           
           <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#E89619]/10 blur-3xl pointer-events-none" />
           <div className="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-[#EA580C]/10 blur-3xl pointer-events-none" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center relative z-10">
             
-            {/* Left Column: Official Headline & Call to Actions */}
+            {/* Left Column: Headline & 2 Call-to-Actions */}
             <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
               
-              <div className="inline-flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-[#FBBF24] font-bold">
-                <Flame className="w-4 h-4 text-[#EA580C] fill-current shrink-0" />
-                <span>EST. {MINISTRY_INFO.established} · {MINISTRY_INFO.headquarters}</span>
+              <div className="text-xs uppercase tracking-widest text-[#FBBF24] font-bold">
+                {MINISTRY_INFO.alias}
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-serif-title font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
                 Welcome to <span className="text-[#E89619]">Majalisan Ruhu Maitsarki</span> Outreach Ministries Inc.
               </h1>
 
-              <div className="text-sm sm:text-base font-semibold text-[#FBBF24] tracking-wide">
-                (HOLY GHOST PARLIAMENT NIGERIA) · Motto: {MINISTRY_INFO.motto}
-              </div>
-
-              <p className="text-sm sm:text-base text-stone-200 leading-relaxed max-w-xl">
-                {MINISTRY_INFO.tagline} For over two decades, our commitment has remained centred on Jesus Christ and the transforming work of the Holy Spirit.
+              <p className="text-sm sm:text-base lg:text-lg text-stone-200 leading-relaxed max-w-xl">
+                {MINISTRY_INFO.tagline}
               </p>
 
-              {/* Action Buttons (Kingdom Politics link commented out for later use) */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              {/* Action Buttons (2 primary buttons; Kingdom Politics link commented out for later use) */}
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 {/* <button
                   onClick={() => onNavigate('politics')}
                   className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-md inline-flex items-center gap-2"
@@ -97,7 +91,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                 <button
                   onClick={onOpenSupport}
-                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors shadow-md inline-flex items-center gap-2"
+                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-lg transition-colors shadow-md inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Heart className="w-4 h-4 fill-current shrink-0" />
                   <span>Partner / Sow a Seed</span>
@@ -105,67 +99,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                 <button
                   onClick={() => onNavigate('about')}
-                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#322A84]/70 hover:bg-[#322A84] border border-[#E89619]/40 rounded-md transition-colors inline-flex items-center gap-2"
+                  className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#322A84]/70 hover:bg-[#322A84] border border-[#E89619]/40 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>About the Ministry</span>
                   <ChevronRight className="w-4 h-4 shrink-0" />
-                </button>
-
-                <button
-                  onClick={onOpenPrayer}
-                  className="px-4 py-3 text-xs sm:text-sm font-medium text-stone-300 hover:text-white rounded-md transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Send className="w-3.5 h-3.5 text-[#FBBF24]" />
-                  <span>Prayer Request</span>
                 </button>
               </div>
 
             </div>
 
-            {/* Right Column: Founder & Ministry Hero Showcase */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="bg-[#171247]/95 rounded-2xl p-4 sm:p-5 border border-[#322A84]/70 shadow-2xl w-full max-w-md backdrop-blur-sm relative group">
-                
-                <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-xl overflow-hidden border border-[#E89619]/40 bg-[#140F3E] shadow-inner">
-                  <img
-                    src="/assets/aistudio/file_000000001d0c71f4b9ee29c51c9c1f14_60638718.png"
-                    alt="Founder and Apostle of Majalisan Ruhu Maitsarki Outreach Ministries Inc."
-                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#140F3E] via-[#140F3E]/30 to-transparent pointer-events-none" />
-
-                  <div className="absolute top-3 left-3 w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1 shadow-lg border border-[#E89619]/50 flex items-center justify-center">
-                    <img
-                      src="/assets/aistudio/logo_02c8cec2.jpeg"
-                      alt="Majalisan Ruhu Maitsarki Official Crest"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-
-                  <div className="absolute bottom-3 left-3.5 right-3.5">
-                    <span className="text-[10px] uppercase tracking-widest text-[#FBBF24] font-bold block">
-                      Founder & Apostle
-                    </span>
-                    <h3 className="font-serif-title text-lg sm:text-xl font-bold text-white leading-tight mt-0.5">
-                      Majalisan Ruhu Maitsarki
-                    </h3>
-                    <p className="text-[11px] text-stone-200 italic mt-0.5">
-                      "Reconciliation and Transformation"
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3.5 grid grid-cols-2 gap-2 text-left text-xs">
-                  <div className="p-2.5 bg-[#231C64]/70 rounded-lg border border-[#322A84]/60">
-                    <span className="text-[10px] text-stone-300 block">Established</span>
-                    <span className="font-semibold text-white">31 Dec 2000</span>
-                  </div>
-                  <div className="p-2.5 bg-[#231C64]/70 rounded-lg border border-[#322A84]/60">
-                    <span className="text-[10px] text-stone-300 block">Headquarters</span>
-                    <span className="font-semibold text-[#FBBF24]">Bauchi, NE Nigeria</span>
-                  </div>
-                </div>
-
+            {/* Right Column: Clean Founder Portrait Showcase */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full sm:max-w-lg lg:max-w-none aspect-[4/5] sm:aspect-[4/5] lg:aspect-[5/6] xl:aspect-square rounded-2xl overflow-hidden border border-[#E89619]/40 bg-[#140F3E] shadow-2xl group">
+                <img
+                  src="/assets/aistudio/file_000000001d0c71f4b9ee29c51c9c1f14_60638718.png"
+                  alt="Apostle Daniel Yusuf Adamu, Founder of Majalisan Ruhu Maitsarki Outreach Ministries Inc."
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                />
               </div>
             </div>
 
