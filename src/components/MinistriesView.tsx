@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Flame, ArrowRight, Globe } from 'lucide-react';
 import { MINISTRY_EXPRESSIONS, MINISTRY_PROGRAMS, MINISTRY_INFO } from '../data/ministryData';
 
@@ -14,12 +14,6 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
   onOpenPrayer,
   onOpenSupport,
 }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'fellowships' | 'events' | 'outreach' | 'training'>('all');
-
-  const filteredExpressions =
-    activeTab === 'all'
-      ? MINISTRY_EXPRESSIONS
-      : MINISTRY_EXPRESSIONS.filter((exp) => exp.category === activeTab);
 
   return (
     <div className="bg-[#FAF9F6] min-h-screen text-[#18161B] pb-24">
@@ -41,59 +35,6 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
             <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-3xl">
               Our mandate is expressed through biblical teaching, discipleship, prayer, evangelism, missions, music, leadership development and community transformation.
             </p>
-
-            <div className="flex flex-wrap gap-2 mt-8">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                  activeTab === 'all'
-                    ? 'bg-[#E89619] text-white'
-                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-                }`}
-              >
-                All 12 Expressions
-              </button>
-              <button
-                onClick={() => setActiveTab('training')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                  activeTab === 'training'
-                    ? 'bg-[#E89619] text-white'
-                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-                }`}
-              >
-                HBI & Civic Movement
-              </button>
-              <button
-                onClick={() => setActiveTab('fellowships')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                  activeTab === 'fellowships'
-                    ? 'bg-[#E89619] text-white'
-                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-                }`}
-              >
-                Discipleship Fellowships
-              </button>
-              <button
-                onClick={() => setActiveTab('events')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                  activeTab === 'events'
-                    ? 'bg-[#E89619] text-white'
-                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-                }`}
-              >
-                Conferences, Music & Vigils
-              </button>
-              <button
-                onClick={() => setActiveTab('outreach')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
-                  activeTab === 'outreach'
-                    ? 'bg-[#E89619] text-white'
-                    : 'bg-[#231C64] text-stone-200 hover:bg-[#322A84]'
-                }`}
-              >
-                MIST, Night to Shine & Missions
-              </button>
-            </div>
           </div>
 
           {/* Right Column: Live Intercessory Fire Photo */}
@@ -124,7 +65,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
         
         {/* 12 Ministry Expressions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredExpressions.map((exp) => (
+          {MINISTRY_EXPRESSIONS.map((exp) => (
             <div
               key={exp.id}
               className="bg-white rounded-2xl border border-[#E7E3DA] p-6 sm:p-8 shadow-2xs flex flex-col justify-between gap-4 hover:border-[#231C64]/30 transition-colors"
