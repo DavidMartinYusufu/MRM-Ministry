@@ -32,6 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'hbi', label: 'Bible Institute' },
     { id: 'ministries', label: 'Outreaches' },
     { id: 'juya-ni', label: 'Juya Ni' },
+    { id: 'sons-and-daughters', label: 'Sons & Daughters' },
     // { id: 'politics', label: 'Kingdom Politics' },
   ];
 
@@ -108,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Zone 2: Clean single-line text links (fits cleanly from 1024px lg up to 1440px+) */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-[13px] xl:text-sm font-medium text-[#44403C] min-w-0">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#44403C] min-w-0">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               const isPolitics = item.id === 'politics';

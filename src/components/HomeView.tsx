@@ -20,8 +20,7 @@ import {
 } from 'lucide-react';
 import { 
   MINISTRY_INFO, 
-  MINISTRY_PILLARS, 
-  MINISTRY_EXPRESSIONS 
+  MINISTRY_PILLARS 
 } from '../data/ministryData';
 import revivalWorshipBg from '../assets/images/revival_worship_cry_1795433784896.jpg';
 import bauchiSunriseBg from '../assets/images/bauchi_sunrise_land_1795433785032.jpg';
@@ -521,57 +520,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 6. Our 12 Ministry Expressions Summary */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs uppercase tracking-widest text-[#E89619] font-bold">
-              OUR MINISTRY EXPRESSIONS
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif-title font-bold text-[#171247] mt-1">
-              12 Expressions of Discipleship, Missions & Service
-            </h2>
-          </div>
-          <button
-            onClick={() => onNavigate('ministries')}
-            className="text-xs font-bold text-[#231C64] hover:text-[#171247] inline-flex items-center gap-1 shrink-0"
-          >
-            <span>Read Full Details of All 12 Expressions</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MINISTRY_EXPRESSIONS.map((exp) => (
-            <div
-              key={exp.id}
-              onClick={() => onNavigate(exp.actionTab || 'ministries')}
-              className="bg-white p-5 rounded-xl border border-[#E7E3DA] hover:border-[#231C64]/40 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-3"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[10px] font-mono font-bold text-[#E89619] uppercase">
-                    Expression {exp.number.toString().padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] text-[#666170] truncate">{exp.tagline}</span>
-                </div>
-                <h3 className="font-serif-title text-base font-bold text-[#171247]">
-                  {exp.title}
-                </h3>
-                <p className="text-xs text-[#666170] mt-1.5 line-clamp-3 leading-relaxed">
-                  {exp.paragraphs[0]}
-                </p>
-              </div>
-              <span className="text-[11px] font-bold text-[#231C64] inline-flex items-center gap-1">
-                <span>{exp.actionLabel || 'Learn more'}</span>
-                <ChevronRight className="w-3 h-3" />
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 7. Gatherings & MIST Youth Empowerment (with Founder Preaching Spotlight) */}
+      {/* 6. Gatherings & MIST Youth Empowerment (with Founder Preaching Spotlight) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
         <div className="bg-white rounded-2xl border border-[#E7E3DA] p-8 sm:p-12 shadow-sm">
           

@@ -12,6 +12,7 @@ import { AboutView } from './components/AboutView';
 import { HbiView } from './components/HbiView';
 import { MinistriesView } from './components/MinistriesView';
 import { JuyaNiAlbumView } from './components/JuyaNiAlbumView';
+import { SonsAndDaughtersView } from './components/SonsAndDaughtersView';
 import { InviteApostleModal } from './components/InviteApostleModal';
 import { PrayerRequestModal } from './components/PrayerRequestModal';
 import { SupportModal } from './components/SupportModal';
@@ -64,6 +65,13 @@ export default function App() {
     showToast(
       'Support Pledge Confirmed',
       `Thank you ${donorName} for partnering with Vision 20/2107 in "${project}".`
+    );
+  };
+
+  const handleSonsDaughtersSuccess = (fullName: string) => {
+    showToast(
+      'Welcome to the Family!',
+      `Thank you, ${fullName}. Your Sons and Daughters registration with Majalisan Ruhu Maitsarki has been recorded.`
     );
   };
 
@@ -123,6 +131,12 @@ export default function App() {
         {activeTab === 'juya-ni' && (
           <JuyaNiAlbumView
             onOpenSupport={() => setSupportModalOpen(true)}
+          />
+        )}
+
+        {activeTab === 'sons-and-daughters' && (
+          <SonsAndDaughtersView
+            onRegistrationSuccess={handleSonsDaughtersSuccess}
           />
         )}
       </main>
