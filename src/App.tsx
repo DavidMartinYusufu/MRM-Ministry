@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
@@ -13,17 +13,53 @@ import { HbiView } from './components/HbiView';
 import { MinistriesView } from './components/MinistriesView';
 import { JuyaNiAlbumView } from './components/JuyaNiAlbumView';
 import { SonsAndDaughtersView } from './components/SonsAndDaughtersView';
-import { InviteApostleModal } from './components/InviteApostleModal';
-import { PrayerRequestModal } from './components/PrayerRequestModal';
-import { SupportModal } from './components/SupportModal';
+import { InviteApostleView } from './components/InviteApostleView';
+import { PrayerRequestView } from './components/PrayerRequestView';
+import { SupportView } from './components/SupportView';
 import { NotificationToast, ToastMessage } from './components/NotificationToast';
+import {
+  PageId,
+  getTabFromPath,
+  getPathFromTab,
+  getTitleFromTab,
+} from './routes';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('home');
-  const [inviteModalOpen, setInviteModalOpen] = useState(false);
-  const [prayerModalOpen, setPrayerModalOpen] = useState(false);
-  const [supportModalOpen, setSupportModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<PageId>(() =>
+    getTabFromPath(window.location.pathname)
+  );
   const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const navigateTo = useCallback((tab: string) => {
+    const resolvedTab = getTabFromPath(getPathFromTab(tab));
+    const targetPath = getPathFromTab(resolvedTab);
+
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ tab: resolvedTab }, '', targetPath);
+    }
+
+    setActiveTab(resolvedTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  useEffect(() => {
+    document.title = getTitleFromTab(activeTab);
+  }, [activeTab]);
+
+  useEffect(() => {
+    const canonicalPath = getPathFromTab(activeTab);
+    if (window.location.pathname !== canonicalPath) {
+      window.history.replaceState({ tab: activeTab }, '', canonicalPath);
+    }
+
+    const handlePopState = () => {
+      setActiveTab(getTabFromPath(window.location.pathname));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const showToast = (title: string, description: string) => {
     setToast({
@@ -54,7 +90,7 @@ export default function App() {
     );
   };
 
-  const handlePrayerSuccess = (name: string, category: string) => {
+  const handlePrayerSuccess = (_name: string, category: string) => {
     showToast(
       'Prayer Request Received',
       `Petition under "${category}" has been placed upon the 24/7 intercessory altar.`
@@ -64,7 +100,7 @@ export default function App() {
   const handlePledgeSuccess = (donorName: string, project: string) => {
     showToast(
       'Support Pledge Confirmed',
-      `Thank you ${donorName} for partnering with Vision 20/2107 in "${project}".`
+      `Thank you ${donorName} for partnering with us in "${project}".`
     );
   };
 
@@ -75,26 +111,30 @@ export default function App() {
     );
   };
 
+  const openInvitePage = () => navigateTo('invite-the-apostle');
+  const openPrayerPage = () => navigateTo('prayer-request');
+  const openSupportPage = () => navigateTo('support');
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#18161B] font-sans antialiased overflow-x-clip selection:bg-amber-100 selection:text-amber-900">
       
       {/* Top Navigation Bar */}
       <Navbar
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        onOpenInvite={() => setInviteModalOpen(true)}
-        onOpenPrayer={() => setPrayerModalOpen(true)}
-        onOpenSupport={() => setSupportModalOpen(true)}
+        setActiveTab={navigateTo}
+        onOpenInvite={openInvitePage}
+        onOpenPrayer={openPrayerPage}
+        onOpenSupport={openSupportPage}
       />
 
       {/* Main Content Body */}
       <main className="flex-1">
         {activeTab === 'home' && (
           <HomeView
-            onNavigate={setActiveTab}
-            onOpenInvite={() => setInviteModalOpen(true)}
-            onOpenPrayer={() => setPrayerModalOpen(true)}
-            onOpenSupport={() => setSupportModalOpen(true)}
+            onNavigate={navigateTo}
+            onOpenInvite={openInvitePage}
+            onOpenPrayer={openPrayerPage}
+            onOpenSupport={openSupportPage}
           />
         )}
 
@@ -106,31 +146,31 @@ export default function App() {
 
         {activeTab === 'about' && (
           <AboutView
-            onNavigate={setActiveTab}
-            onOpenInvite={() => setInviteModalOpen(true)}
-            onOpenSupport={() => setSupportModalOpen(true)}
+            onNavigate={navigateTo}
+            onOpenInvite={openInvitePage}
+            onOpenSupport={openSupportPage}
           />
         )}
 
         {activeTab === 'hbi' && (
           <HbiView
-            onNavigate={setActiveTab}
+            onNavigate={navigateTo}
             onEnrollSuccess={handleEnrollSuccess}
           />
         )}
 
         {activeTab === 'ministries' && (
           <MinistriesView
-            onNavigate={setActiveTab}
-            onOpenInvite={() => setInviteModalOpen(true)}
-            onOpenPrayer={() => setPrayerModalOpen(true)}
-            onOpenSupport={() => setSupportModalOpen(true)}
+            onNavigate={navigateTo}
+            onOpenInvite={openInvitePage}
+            onOpenPrayer={openPrayerPage}
+            onOpenSupport={openSupportPage}
           />
         )}
 
         {activeTab === 'juya-ni' && (
           <JuyaNiAlbumView
-            onOpenSupport={() => setSupportModalOpen(true)}
+            onOpenSupport={openSupportPage}
           />
         )}
 
@@ -139,33 +179,32 @@ export default function App() {
             onRegistrationSuccess={handleSonsDaughtersSuccess}
           />
         )}
+
+        {activeTab === 'invite-the-apostle' && (
+          <InviteApostleView
+            onSuccess={handleInviteSuccess}
+          />
+        )}
+
+        {activeTab === 'prayer-request' && (
+          <PrayerRequestView
+            onSuccess={handlePrayerSuccess}
+          />
+        )}
+
+        {activeTab === 'support' && (
+          <SupportView
+            onPledgeSuccess={handlePledgeSuccess}
+          />
+        )}
       </main>
 
       {/* Footer */}
       <Footer
-        onNavigate={setActiveTab}
-        onOpenInvite={() => setInviteModalOpen(true)}
-        onOpenPrayer={() => setPrayerModalOpen(true)}
-        onOpenSupport={() => setSupportModalOpen(true)}
-      />
-
-      {/* Interactive Global Modals */}
-      <InviteApostleModal
-        isOpen={inviteModalOpen}
-        onClose={() => setInviteModalOpen(false)}
-        onSuccess={handleInviteSuccess}
-      />
-
-      <PrayerRequestModal
-        isOpen={prayerModalOpen}
-        onClose={() => setPrayerModalOpen(false)}
-        onSuccess={handlePrayerSuccess}
-      />
-
-      <SupportModal
-        isOpen={supportModalOpen}
-        onClose={() => setSupportModalOpen(false)}
-        onPledgeSuccess={handlePledgeSuccess}
+        onNavigate={navigateTo}
+        onOpenInvite={openInvitePage}
+        onOpenPrayer={openPrayerPage}
+        onOpenSupport={openSupportPage}
       />
 
       {/* Interactive Toast */}

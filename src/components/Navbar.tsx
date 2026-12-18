@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Flame
 } from 'lucide-react';
+import { getPathFromTab } from '../routes';
 
 interface NavbarProps {
   activeTab: string;
@@ -20,9 +21,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
-  onOpenInvite,
-  onOpenPrayer,
-  onOpenSupport,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
@@ -36,10 +34,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     // { id: 'politics', label: 'Kingdom Politics' },
   ];
 
-  const handleNavClick = (id: string) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
     setActiveTab(id);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -50,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-0.5 text-stone-200">
             <span className="font-bold text-[#FBBF24] inline-flex items-center gap-1 whitespace-nowrap">
               <Flame className="w-3.5 h-3.5 text-[#EA580C] fill-current shrink-0" />
-              EST. 31 DEC 2000 · RECONCILIATION & TRANSFORMATION:
+              EST. 31 DEC 2000 · RECONCILIATION &amp; TRANSFORMATION:
             </span>
             <span>Raising a generation that knows the Person, carries the Presence and manifests the Power of the Holy Spirit</span>
           </div>
@@ -65,12 +66,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               <ExternalLink className="w-3 h-3 text-[#FBBF24]" />
             </a>
             {/* <span className="text-[#322A84]" aria-hidden="true">·</span>
-            <button 
-              onClick={() => handleNavClick('politics')}
+            <a 
+              href={getPathFromTab('politics')}
+              onClick={(e) => handleLinkClick(e, 'politics')}
               className="text-[#FBBF24] hover:text-white font-medium cursor-pointer transition-colors whitespace-nowrap"
             >
               Bauchi 20 LGAs Forum →
-            </button> */}
+            </a> */}
           </div>
         </div>
       </aside>
@@ -80,8 +82,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 xl:gap-8">
           
           {/* Zone 1: Brand Wordmark with Official Logo Image */}
-          <button 
-            onClick={() => handleNavClick('home')} 
+          <a 
+            href={getPathFromTab('home')}
+            onClick={(e) => handleLinkClick(e, 'home')} 
             className="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group shrink-0 min-w-0 cursor-pointer"
           >
             <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden border border-[#E89619]/50 shrink-0">
@@ -106,17 +109,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Holy Ghost Parliament Nigeria
               </div>
             </div>
-          </button>
+          </a>
 
-          {/* Zone 2: Clean single-line text links (fits cleanly from 1024px lg up to 1440px+) */}
+          {/* Zone 2: Clean single-line text links */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#44403C] min-w-0">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               const isPolitics = item.id === 'politics';
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => handleNavClick(item.id)}
+                  href={getPathFromTab(item.id)}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   className={`relative py-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive 
                       ? 'text-[#231C64] font-bold' 
@@ -127,40 +131,42 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {isActive && (
                     <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#E89619] rounded-full" />
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary 10% Gold Accent Action + Secondary Affordances */}
+          {/* Zone 3: Secondary Action Links */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={onOpenPrayer}
-              title="Prayer Request"
-              aria-label="Prayer Request"
-              className="hidden lg:inline-flex items-center justify-center gap-1.5 w-9 h-9 xl:w-auto xl:h-auto xl:px-3 xl:py-2 text-xs font-medium text-[#231C64] hover:bg-[#EEECF8] bg-[#F1EFF9] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+            <a
+              href={getPathFromTab('prayer-request')}
+              onClick={(e) => handleLinkClick(e, 'prayer-request')}
+              title="Submit Prayer Request"
+              aria-label="Submit Prayer Request"
+              className={`hidden lg:inline-flex items-center justify-center gap-1.5 w-9 h-9 xl:w-auto xl:h-auto xl:px-3 xl:py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                activeTab === 'prayer-request'
+                  ? 'bg-[#231C64] text-white'
+                  : 'text-[#231C64] hover:bg-[#EEECF8] bg-[#F1EFF9]'
+              }`}
             >
-              <Send className="w-3.5 h-3.5 text-[#231C64] shrink-0" />
+              <Send className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'prayer-request' ? 'text-[#FBBF24]' : 'text-[#231C64]'}`} />
               <span className="hidden xl:inline">Prayer</span>
-            </button>
+            </a>
 
-            <button
-              onClick={onOpenSupport}
-              title="Support Ministry"
-              aria-label="Support Ministry"
-              className="hidden lg:inline-flex items-center justify-center gap-1.5 w-9 h-9 xl:w-auto xl:h-auto xl:px-3 xl:py-2 text-xs font-medium text-[#231C64] hover:bg-[#EEECF8] bg-[#F1EFF9] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+            <a
+              href={getPathFromTab('support')}
+              onClick={(e) => handleLinkClick(e, 'support')}
+              title="Support / Partner"
+              aria-label="Support / Partner"
+              className={`hidden lg:inline-flex items-center justify-center gap-1.5 w-9 h-9 xl:w-auto xl:h-auto xl:px-3 xl:py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                activeTab === 'support'
+                  ? 'bg-[#E89619] text-white'
+                  : 'text-[#231C64] hover:bg-[#EEECF8] bg-[#F1EFF9]'
+              }`}
             >
-              <Heart className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
+              <Heart className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'support' ? 'text-white fill-current' : 'text-[#EA580C]'}`} />
               <span className="hidden xl:inline">Support</span>
-            </button>
-
-            {/* 10% High-Intent Accent Button (Kingdom Politics — commented out for later use) */}
-            {/* <button
-              onClick={() => handleNavClick('politics')}
-              className="hidden sm:inline-flex items-center px-3.5 xl:px-4 py-2 text-xs font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md transition-colors whitespace-nowrap shadow-sm cursor-pointer"
-            >
-              Register in Bauchi
-            </button> */}
+            </a>
 
             {/* Mobile & Tablet menu toggle */}
             <button
@@ -181,9 +187,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               Main Navigation
             </div>
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => handleNavClick(item.id)}
+                href={getPathFromTab(item.id)}
+                onClick={(e) => handleLinkClick(e, item.id)}
                 className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium flex items-center justify-between cursor-pointer ${
                   activeTab === item.id
                     ? 'bg-[#EEECF8] text-[#231C64] font-bold'
@@ -192,43 +199,46 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>{item.label}</span>
                 <ChevronRight className="w-4 h-4 text-[#8C8696]" />
-              </button>
+              </a>
             ))}
 
-            <div className="pt-3 border-t border-[#E7E3DA] flex flex-col gap-2">
-              {/* <button
-                onClick={() => handleNavClick('politics')}
-                className="sm:hidden w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-[#E89619] hover:bg-[#D1830E] rounded-md shadow-sm cursor-pointer"
+            <div className="pt-3 border-t border-[#E7E3DA] flex flex-col gap-1.5">
+              <a
+                href={getPathFromTab('invite-the-apostle')}
+                onClick={(e) => handleLinkClick(e, 'invite-the-apostle')}
+                className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium flex items-center justify-between cursor-pointer ${
+                  activeTab === 'invite-the-apostle'
+                    ? 'bg-[#EEECF8] text-[#231C64] font-bold'
+                    : 'text-[#231C64] hover:bg-[#EEECF8]'
+                }`}
               >
-                Register in Bauchi (20 LGAs)
-              </button> */}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenInvite();
-                }}
-                className="w-full text-left px-3 py-2 text-sm text-[#231C64] hover:bg-[#EEECF8] rounded-md font-medium cursor-pointer"
+                <span>Invite the Apostle</span>
+                <ChevronRight className="w-4 h-4 text-[#8C8696]" />
+              </a>
+              <a
+                href={getPathFromTab('prayer-request')}
+                onClick={(e) => handleLinkClick(e, 'prayer-request')}
+                className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium flex items-center justify-between cursor-pointer ${
+                  activeTab === 'prayer-request'
+                    ? 'bg-[#EEECF8] text-[#231C64] font-bold'
+                    : 'text-[#231C64] hover:bg-[#EEECF8]'
+                }`}
               >
-                Invite the Apostle
-              </button>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenPrayer();
-                }}
-                className="w-full text-left px-3 py-2 text-sm text-[#231C64] hover:bg-[#EEECF8] rounded-md font-medium cursor-pointer"
+                <span>Submit Prayer Request</span>
+                <ChevronRight className="w-4 h-4 text-[#8C8696]" />
+              </a>
+              <a
+                href={getPathFromTab('support')}
+                onClick={(e) => handleLinkClick(e, 'support')}
+                className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium flex items-center justify-between cursor-pointer ${
+                  activeTab === 'support'
+                    ? 'bg-[#EEECF8] text-[#231C64] font-bold'
+                    : 'text-[#231C64] hover:bg-[#EEECF8]'
+                }`}
               >
-                Submit Prayer Request
-              </button>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenSupport();
-                }}
-                className="w-full text-left px-3 py-2 text-sm text-[#231C64] hover:bg-[#EEECF8] rounded-md font-medium cursor-pointer"
-              >
-                Support / Partner
-              </button>
+                <span>Support / Partner</span>
+                <ChevronRight className="w-4 h-4 text-[#8C8696]" />
+              </a>
             </div>
           </div>
         )}

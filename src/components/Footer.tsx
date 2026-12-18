@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Heart, Disc3 } from 'lucide-react';
 import { MINISTRY_INFO } from '../data/ministryData';
+import { getPathFromTab } from '../routes';
 
 interface FooterProps {
   onNavigate: (tab: string) => void;
@@ -102,10 +103,15 @@ const SOCIAL_LINKS = [
 
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
-  onOpenInvite,
-  onOpenPrayer,
-  onOpenSupport,
 }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, tab: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(tab);
+  };
+
   return (
     <footer className="bg-[#171247] text-stone-200 border-t border-[#231C64] text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
@@ -113,7 +119,11 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Col 1: Ministry Identity & Contact */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
+            <a
+              href={getPathFromTab('home')}
+              onClick={(e) => handleLinkClick(e, 'home')}
+              className="flex items-center gap-3 group"
+            >
               <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 border border-[#E89619]/50 shadow-sm overflow-hidden">
                 <img
                   src="/assets/aistudio/logo_02c8cec2.jpeg"
@@ -122,14 +132,14 @@ export const Footer: React.FC<FooterProps> = ({
                 />
               </div>
               <div>
-                <span className="font-serif-title text-base font-bold text-white block leading-snug">
+                <span className="font-serif-title text-base font-bold text-white block leading-snug group-hover:text-[#FBBF24] transition-colors">
                   Majalisan Ruhu Maitsarki Outreach Ministries Inc.
                 </span>
                 <span className="text-[11px] text-[#FBBF24]">
                   Holy Ghost Parliament Nigeria · Est. 31 Dec 2000
                 </span>
               </div>
-            </div>
+            </a>
 
             <div className="text-xs space-y-2 text-stone-300 pt-1">
               <div className="flex items-center gap-2">
@@ -154,55 +164,58 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-300">
               {/* <li>
-                <button 
-                  onClick={() => onNavigate('politics')} 
-                  className="hover:text-[#FBBF24] text-left transition-colors"
+                <a 
+                  href={getPathFromTab('politics')}
+                  onClick={(e) => handleLinkClick(e, 'politics')} 
+                  className="hover:text-[#FBBF24] text-left transition-colors inline-block"
                 >
                   Kingdom Politics (Bauchi 20 LGAs)
-                </button>
+                </a>
               </li> */}
               <li>
-                <button
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-[#FBBF24] text-left transition-colors cursor-pointer"
+                <a
+                  href={getPathFromTab('about')}
+                  onClick={(e) => handleLinkClick(e, 'about')}
+                  className="hover:text-[#FBBF24] text-left transition-colors inline-block cursor-pointer"
                 >
                   About the Ministry
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('hbi')}
-                  className="hover:text-[#FBBF24] text-left transition-colors cursor-pointer"
+                <a
+                  href={getPathFromTab('hbi')}
+                  onClick={(e) => handleLinkClick(e, 'hbi')}
+                  className="hover:text-[#FBBF24] text-left transition-colors inline-block cursor-pointer"
                 >
                   Holy Ghost Bible Institute (HBI)
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('ministries')}
-                  className="hover:text-[#FBBF24] text-left transition-colors cursor-pointer"
+                <a
+                  href={getPathFromTab('ministries')}
+                  onClick={(e) => handleLinkClick(e, 'ministries')}
+                  className="hover:text-[#FBBF24] text-left transition-colors inline-block cursor-pointer"
                 >
-                  Ministry Expressions (12)
-                </button>
+                  Outreaches &amp; Expressions (12)
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('juya-ni')}
-                  className="hover:text-[#FBBF24] text-left transition-colors cursor-pointer"
+                <a
+                  href={getPathFromTab('juya-ni')}
+                  onClick={(e) => handleLinkClick(e, 'juya-ni')}
+                  className="hover:text-[#FBBF24] text-left transition-colors inline-block cursor-pointer"
                 >
                   Juya Ni Album
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => {
-                    onNavigate('sons-and-daughters');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="hover:text-[#FBBF24] text-left transition-colors cursor-pointer"
+                <a
+                  href={getPathFromTab('sons-and-daughters')}
+                  onClick={(e) => handleLinkClick(e, 'sons-and-daughters')}
+                  className="hover:text-[#FBBF24] text-left transition-colors inline-block cursor-pointer"
                 >
                   Sons &amp; Daughters Registration
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -227,14 +240,6 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               ))}
             </div>
-            {/* <div className="mt-4">
-              <button
-                onClick={() => onNavigate('politics')}
-                className="text-xs font-semibold text-[#FBBF24] hover:text-white inline-flex items-center gap-1"
-              >
-                <span>Find Your LGA & Ward Team</span>
-              </button>
-            </div> */}
           </div>
 
           {/* Col 4: Get Involved */}
@@ -243,25 +248,28 @@ export const Footer: React.FC<FooterProps> = ({
               Get Involved
             </h4>
             <div className="flex flex-col gap-2">
-              <button
-                onClick={onOpenInvite}
+              <a
+                href={getPathFromTab('invite-the-apostle')}
+                onClick={(e) => handleLinkClick(e, 'invite-the-apostle')}
                 className="w-full text-left px-3.5 py-2 text-xs bg-[#231C64] hover:bg-[#322A84] text-stone-200 rounded transition-colors cursor-pointer"
               >
-                Invite / Enquiries
-              </button>
-              <button
-                onClick={onOpenPrayer}
+                Invite the Apostle
+              </a>
+              <a
+                href={getPathFromTab('prayer-request')}
+                onClick={(e) => handleLinkClick(e, 'prayer-request')}
                 className="w-full text-left px-3.5 py-2 text-xs bg-[#231C64] hover:bg-[#322A84] text-stone-200 rounded transition-colors cursor-pointer"
               >
-                Prayer Request
-              </button>
-              <button
-                onClick={onOpenSupport}
+                Submit Prayer Request
+              </a>
+              <a
+                href={getPathFromTab('support')}
+                onClick={(e) => handleLinkClick(e, 'support')}
                 className="w-full text-left px-3.5 py-2 text-xs bg-[#E89619] hover:bg-[#D1830E] text-white font-semibold rounded transition-colors flex items-center justify-between shadow-sm cursor-pointer"
               >
-                <span>Partner With Us</span>
+                <span>Support / Partner</span>
                 <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -273,7 +281,7 @@ export const Footer: React.FC<FooterProps> = ({
             © {new Date().getFullYear()} Majalisan Ruhu Maitsarki Outreach Ministries Inc.
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1 text-stone-300">
-            <span>Motto: Reconciliation & Transformation</span>
+            <span>Motto: Reconciliation &amp; Transformation</span>
             <span aria-hidden="true">·</span>
             <span className="text-[#FBBF24]">God bless and keep you</span>
           </div>
