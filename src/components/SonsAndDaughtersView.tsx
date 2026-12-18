@@ -153,13 +153,22 @@ export const SonsAndDaughtersView: React.FC<SonsAndDaughtersViewProps> = ({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/sons-and-daughters/register', {
+      const requestInit: RequestInit = {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
-      });
+      };
+
+      let response = await fetch('/api/sons-and-daughters/register', requestInit);
+
+      if (response.status === 404) {
+        response = await fetch(
+          '/.netlify/functions/register-sons-daughters',
+          requestInit
+        );
+      }
 
       const result = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
