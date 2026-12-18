@@ -19,6 +19,8 @@ interface RegistrationFormData {
   birthMonth: string;
   birthDay: string;
   churchDenomination: string;
+  bankName: string;
+  accountNumber: string;
   statementOfCommitment: string;
 }
 
@@ -35,6 +37,8 @@ const INITIAL_FORM: RegistrationFormData = {
   birthMonth: '',
   birthDay: '',
   churchDenomination: '',
+  bankName: '',
+  accountNumber: '',
   statementOfCommitment: '',
 };
 
@@ -97,6 +101,8 @@ function formatRegistrationText(data: RegistrationFormData): string {
     `Marriage Status: ${data.marriageStatus || 'Not provided'}`,
     `Birthday (Month & Day): ${birthday || 'Not provided'}`,
     `Church Denomination: ${data.churchDenomination || 'Not provided'}`,
+    `Bank Name: ${data.bankName || 'Not provided'}`,
+    `Account Number: ${data.accountNumber || 'Not provided'}`,
     `Statement of Commitment: ${data.statementOfCommitment || 'Not provided'}`,
   ];
 
@@ -321,6 +327,14 @@ export const SonsAndDaughtersView: React.FC<SonsAndDaughtersViewProps> = ({
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-[#666170] block">Church Denomination</span>
                 <span className="font-semibold text-[#171247]">{submittedRecord.churchDenomination || 'Not provided'}</span>
+              </div>
+              <div>
+                <span className="text-[11px] uppercase tracking-wider text-[#666170] block">Bank Name</span>
+                <span className="font-semibold text-[#171247]">{submittedRecord.bankName || 'Not provided'}</span>
+              </div>
+              <div>
+                <span className="text-[11px] uppercase tracking-wider text-[#666170] block">Account Number</span>
+                <span className="font-semibold text-[#171247] font-mono tabular-nums">{submittedRecord.accountNumber || 'Not provided'}</span>
               </div>
               {submittedRecord.statementOfCommitment && (
                 <div className="sm:col-span-2 pt-2 border-t border-[#E7E3DA]">
@@ -605,6 +619,55 @@ export const SonsAndDaughtersView: React.FC<SonsAndDaughtersViewProps> = ({
                 <p className="text-xs text-[#666170] mt-1.5">
                   Year of birth is not required.
                 </p>
+              </div>
+
+              {/* Account Details (Optional) */}
+              <div className="sm:col-span-2 pt-3 border-t border-[#E7E3DA]">
+                <span className="block text-xs sm:text-sm font-semibold text-[#171247]">
+                  Account Details (Optional)
+                </span>
+                <p className="text-xs text-[#666170] mt-0.5 mb-3">
+                  You may provide your bank details below if you wish.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="sd-bank-name" className="block text-xs sm:text-sm font-semibold text-[#171247] mb-1.5">
+                      Bank Name
+                    </label>
+                    <input
+                      id="sd-bank-name"
+                      type="text"
+                      placeholder="Enter your bank name"
+                      value={formData.bankName}
+                      onChange={(e) => updateField('bankName', e.target.value)}
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-sm border border-[#E7E3DA] rounded-lg bg-[#FAF9F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#231C64]/20 focus:border-[#231C64]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="sd-account-number" className="block text-xs sm:text-sm font-semibold text-[#171247] mb-1.5">
+                      Account Number
+                    </label>
+                    <input
+                      id="sd-account-number"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="\d{1,10}"
+                      placeholder="Enter up to 10 digits"
+                      value={formData.accountNumber}
+                      onChange={(e) =>
+                        updateField(
+                          'accountNumber',
+                          e.target.value.replace(/\D/g, '').slice(0, 10)
+                        )
+                      }
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono tabular-nums border border-[#E7E3DA] rounded-lg bg-[#FAF9F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#231C64]/20 focus:border-[#231C64]"
+                    />
+                    <p className="text-xs text-[#666170] mt-1">
+                      Numbers only, up to 10 digits.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Statement of Commitment */}
