@@ -110,10 +110,10 @@ export const MINISTRY_INFO = {
   banking: {
     zenith: {
       bankName: 'Zenith Bank',
-      nairaAccount: '229825461',
+      nairaAccount: '1229825461',
       dollarAccount: '5075646678',
       swiftCode: 'ZEIBNGLA',
-      accountName: 'MAJALISAN RUHU MAI TSARKI OUTREACH',
+      accountName: 'MAJALISAN RUHU MAI TSARKI',
     },
     opay: {
       bankName: 'OPay',
