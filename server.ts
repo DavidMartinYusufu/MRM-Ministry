@@ -100,6 +100,7 @@ async function startServer() {
         (body as Record<string, unknown>).churchDenomination,
         160
       ),
+      accountName: cleanText((body as Record<string, unknown>).accountName, 160),
       bankName: cleanText((body as Record<string, unknown>).bankName, 120),
       accountNumber: cleanText((body as Record<string, unknown>).accountNumber, 40)
         .replace(/\D/g, '')

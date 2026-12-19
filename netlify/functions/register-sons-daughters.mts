@@ -94,6 +94,7 @@ export default async (req: Request): Promise<Response> => {
       : '',
     birthday,
     churchDenomination: cleanText(record.churchDenomination, 160),
+    accountName: cleanText(record.accountName, 160),
     bankName: cleanText(record.bankName, 120),
     accountNumber: cleanText(record.accountNumber, 40)
       .replace(/\D/g, '')

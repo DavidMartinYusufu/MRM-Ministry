@@ -27,6 +27,7 @@ const HEADERS = [
   'Statement of Commitment',
   'Bank Name',
   'Account Number',
+  'Account Name',
 ];
 
 function doPost(e) {
@@ -70,6 +71,7 @@ function doPost(e) {
       data.statementOfCommitment || '',
       data.bankName || '',
       accountNumber,
+      data.accountName || '',
     ]);
 
     return ContentService.createTextOutput(
